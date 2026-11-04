@@ -421,6 +421,19 @@
           * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
 
+        /* ================= Health banner (offline / failed load / unexpected error) ================= */
+        .hl-banner { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; gap: 10px; max-width: min(640px, calc(100vw - 24px)); padding: 9px 14px; border-radius: 4px; font-size: .78125rem; line-height: 1.4; color: #faf8f3; background: #1d1c18; border: 1px solid #4a443c; border-left-width: 4px; box-shadow: 0 10px 28px rgba(20,18,16,.35); animation: hlIn .25s cubic-bezier(.16,1,.3,1); }
+        .hl-banner[hidden] { display: none; }
+        @keyframes hlIn { from { opacity: 0; transform: translate(-50%, -8px) } to { opacity: 1; transform: translate(-50%, 0) } }
+        .hl-banner[data-tone="warn"] { border-left-color: #d4a04a; } .hl-banner[data-tone="error"] { border-left-color: #f04438; } .hl-banner[data-tone="ok"] { border-left-color: #12b76a; }
+        .hl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: #d4a04a; }
+        .hl-banner[data-tone="error"] .hl-dot { background: #f04438; } .hl-banner[data-tone="ok"] .hl-dot { background: #12b76a; }
+        .hl-banner[data-tone="warn"] .hl-dot { animation: hlPulse 1.4s ease-in-out infinite; }
+        @keyframes hlPulse { 50% { opacity: .35 } }
+        .hl-act { flex-shrink: 0; padding: 4px 11px; border-radius: 3px; font-size: .6875rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #141210; background: #d4a04a; }
+        .hl-act:hover { background: #e3b765; } .hl-act[hidden] { display: none; }
+        @media (prefers-reduced-motion: reduce) { .hl-banner, .hl-banner .hl-dot { animation: none !important; } }
+
         /* A status pill with no text must not render as an empty coloured box */
         .pill:empty { display: none; }
         .dc-menu-wrap { position: relative; display: inline-block; }

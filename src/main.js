@@ -17,6 +17,8 @@ import { createNotifications } from './notifications.js';
 import { createSessionGuard } from './session.js';
 import { createEmailSuggest } from './emailSuggest.js';
 import { createPrint } from './print.js';
+import { fetchAll, withRetry } from './data.js';
+import { createHealth } from './health.js';
 import './ui.js';
 
 // Where password-reset / confirmation e-mails send people back to. On the web that's this page.
@@ -161,11 +163,21 @@ function avatarUrlFor(u){
    DISTRICTS & CHURCHES — loaded from DB, cached in memory,
    re-loaded automatically via realtime whenever an admin edits them.
    ============================================================ */
+// Reads a whole table in pages. A plain select() is silently cut off at 1,000 rows (see src/data.js).
+function pageAll(table, cols, tweak){
+  return fetchAll((after, n)=>{
+    let q = supabase.from(table).select(cols || '*').order('id').limit(n);
+    if(tweak) q = tweak(q);
+    if(after !== null) q = q.gt('id', after);
+    return q;
+  });
+}
 async function loadDistrictsChurches(){
-  if(!supabase) return;
-  const { data: districts, error: dErr } = await supabase.from('districts').select('*').order('name');
-  const { data: churches, error: cErr } = await supabase.from('churches').select('*').order('name');
-  if(dErr || cErr){ console.error(dErr||cErr); return; }
+  if(!supabase) return true;
+  let districts, churches;
+  try{ [districts, churches] = await Promise.all([pageAll('districts'), pageAll('churches')]); }
+  catch(e){ console.error(e); health.reportLoadFailure('districts', loadDistrictsChurches); return false; }
+  health.clearLoadFailure('districts');
   const byId = {};
   DISTRICTS = {};
   (districts||[]).forEach(d=>{ byId[d.id]=d.name; DISTRICTS[d.name]=[]; });
@@ -175,6 +187,7 @@ async function loadDistrictsChurches(){
   });
   Object.keys(DISTRICTS).forEach(d=> DISTRICTS[d].sort((a,b)=>a.localeCompare(b)));
   DISTRICT_NAMES = Object.keys(DISTRICTS).sort((a,b)=>a.localeCompare(b));
+  return true;
 }
 
 function startDistrictsRealtime(){
@@ -498,7 +511,7 @@ const sessionGuard = createSessionGuard({
 
 /* ---------------- LOGOUT ---------------- */
 async function fullSignOut(){
-  stopEntriesListener(); stopProfileListener(); stopPresence(); sessionGuard.stop(); notifications.stop(); printUI.close();
+  stopEntriesListener(); stopProfileListener(); stopPresence(); sessionGuard.stop(); notifications.stop(); printUI.close(); health.stop();
   try{ await supabase.auth.signOut(); }catch(e){ console.error(e); }   // offline: the local session is still cleared
   currentUser = null;
   // Do not leave credentials behind for the next person at a shared computer.
@@ -649,6 +662,7 @@ async function enterApp(profile){
   startOfferingsRealtime();
   startPresence(profile);
   sessionGuard.start();
+  health.start();
   renderOfferingsSummary();
   fsGetAllEntriesOnce().then(()=>{ renderProgress(); notifications.start(); });
   renderProgress();
@@ -752,7 +766,7 @@ function buildAmountsGrid(){
   OFFERINGS.forEach(o=>{
     fieldBaseline[o.key] = null;
     const div = document.createElement('div');
-    div.innerHTML = '<label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">'+esc(o.label)+'</label><input type="text" inputmode="numeric" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono dark:text-paper" id="f_'+o.key+'" placeholder="0">';
+    div.innerHTML = '<label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">'+esc(o.label)+'</label><input type="text" inputmode="numeric" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono dark:text-paper" id="f_'+esc(o.key)+'" placeholder="0">';
     amountsGrid.appendChild(div);
     const inp = div.querySelector('input.amt');
     inp.addEventListener('blur', async ()=>{
@@ -826,15 +840,32 @@ function entryToRow(district,church,month,year,entry){
 /* ---------------- Supabase data helpers ---------------- */
 async function fsSetEntry(district,church,month,year,entry){
   if(!supabase) return false;
-  try{ const {error} = await supabase.from('entries').upsert(entryToRow(district,church,month,year,entry)); if(error) throw error; return true; }
+  try{ const {error} = await withRetry(()=> supabase.from('entries').upsert(entryToRow(district,church,month,year,entry))); if(error) throw error; return true; }
   catch(e){ console.error(e); return false; }
 }
+// Loads EVERY entry the person can see (paged: see src/data.js) and replaces the local copy with it.
 async function fsGetAllEntriesOnce(){
-  if(!supabase) return;
-  try{ const {data,error} = await supabase.from('entries').select('*'); if(error) throw error;
-    (data||[]).forEach(row=>{ state[keyFor(row.district,row.church,row.month,row.year)] = rowToEntry(row); });
-  }catch(e){ console.error(e); }
+  if(!supabase) return true;
+  try{
+    const rows = await pageAll('entries');
+    const fresh = {};
+    rows.forEach(row=>{ fresh[keyFor(row.district,row.church,row.month,row.year)] = rowToEntry(row); });
+    Object.keys(state).forEach(k=>{ delete state[k]; });
+    Object.assign(state, fresh);
+    health.clearLoadFailure('entries');
+    return true;
+  }catch(e){
+    console.error(e);
+    health.reportLoadFailure('entries', refreshEntries);   // tell the person instead of quietly showing empty figures
+    return false;
+  }
 }
+async function refreshEntries(){
+  const ok = await fsGetAllEntriesOnce();
+  if(ok){ renderProgress(); notifications.onEntryEvent(); }
+  return ok;
+}
+let entriesChannelDropped = false;
 function startEntriesListener(){
   if(!supabase) return;
   entriesChannel = supabase.channel('entries-changes')
@@ -847,9 +878,14 @@ function startEntriesListener(){
       if(line) line.textContent = 'Live : last update ' + new Date().toLocaleTimeString();
     })
     .subscribe((status)=>{
-      const line = document.getElementById('syncStatusLine'); if(!line) return;
-      if(status==='SUBSCRIBED') line.textContent = 'Live : last update ' + new Date().toLocaleTimeString();
-      else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT') line.textContent = 'Connection interrupted — trying to reconnect…';
+      const line = document.getElementById('syncStatusLine');
+      if(status==='SUBSCRIBED'){
+        if(line) line.textContent = 'Live : last update ' + new Date().toLocaleTimeString();
+        if(entriesChannelDropped){ entriesChannelDropped = false; refreshEntries(); }   // events sent while we were disconnected are not replayed
+      } else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+        entriesChannelDropped = true;
+        if(line) line.textContent = 'Connection interrupted — trying to reconnect…';
+      }
     });
 }
 function stopEntriesListener(){ if(entriesChannel){ supabase.removeChannel(entriesChannel); entriesChannel=null; } }
@@ -860,7 +896,7 @@ async function fsAddAudit(rec){
 }
 async function fsGetAllAudit(){
   if(!supabase) return [];
-  try{ const {data,error} = await supabase.from('audit').select('*').order('ts',{ascending:true}); if(error) throw error; return data||[]; }
+  try{ const rows = await pageAll('audit'); return rows.sort((a,b)=> (a.ts<b.ts?-1:a.ts>b.ts?1:0)); }
   catch(e){ console.error(e); return []; }
 }
 
@@ -900,6 +936,7 @@ async function saveEntryForCombo(d,c,m,y){
   // carry forward whatever lateFields the row already had, untouched.
   entry.lateFields = (state[key] && state[key].lateFields) ? state[key].lateFields : {};
   const ok = await fsSetEntry(d,c,m,y,entry);
+  if(!ok) return false;   // NOT saved: leave the form marked as having unsaved changes, and do not count it in progress or the audit trail
   state[key] = Object.assign({district:d, church:c, month:m, year:Number(y)}, entry);
   const auditRec = { ts: entry.editedAt, name: currentUser.full_name, role: currentUser.role, district:d, church:c, month:m, year:Number(y), device: entry.device, total: entryTotal(entry), status: entryStatus(entry) };
   auditLog.push(auditRec); await fsAddAudit(auditRec);
@@ -925,7 +962,13 @@ async function guardedSelectionChange(applyNewValue){
       ]
     );
     if(choice==='cancel'){ return; } // selects are already showing the old value — nothing more to do
-    if(choice==='save'){ await saveEntryForCombo(lastSelection.d, lastSelection.c, lastSelection.m, lastSelection.y); }
+    if(choice==='save'){
+      const saved = await saveEntryForCombo(lastSelection.d, lastSelection.c, lastSelection.m, lastSelection.y);
+      if(!saved){   // never discard what could not be saved: stay on this entry
+        await showChoice('Your changes could not be saved, so you have stayed on '+lastSelection.c+' / '+lastSelection.m+' '+lastSelection.y+' and nothing was lost. Check your connection and try again.', 'Not saved', [{label:'OK', value:'ok', cls:'btn-primary'}]);
+        return;
+      }
+    }
   }
   applyNewValue();
   syncFormToSelection();
@@ -1093,9 +1136,9 @@ function buildCatchUpAmountsGrid(entry){
     const lblOpen = '<label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">'+esc(o.label);
     if(hasVal){
       div.innerHTML = lblOpen+' <span class="field-tag">already filled</span></label>'+
-        '<input type="text" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono opacity-50" id="cu_'+o.key+'" value="'+esc(formatWithCommas(String(Math.round(Number(entry[o.key])))))+'" disabled>';
+        '<input type="text" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono opacity-50" id="cu_'+esc(o.key)+'" value="'+esc(formatWithCommas(String(Math.round(Number(entry[o.key])))))+'" disabled>';
     } else {
-      div.innerHTML = lblOpen+'</label><input type="text" inputmode="numeric" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono dark:text-paper" id="cu_'+o.key+'" placeholder="0">';
+      div.innerHTML = lblOpen+'</label><input type="text" inputmode="numeric" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono dark:text-paper" id="cu_'+esc(o.key)+'" placeholder="0">';
     }
     grid.appendChild(div);
   });
@@ -1156,6 +1199,7 @@ async function saveCatchUpEntry(){
   entry.editedBy = currentUser.full_name; entry.editedAt = new Date().toISOString(); entry.device = await deviceDescriptor();
   entry.lateFields = lateFields;
   const ok = await fsSetEntry(d,c,targetMonth,targetYear,entry);
+  if(!ok){ setStatus(statusEl, 'Could not save. Check your connection and try again; nothing was changed.', true); return; }
   state[key] = Object.assign({district:d, church:c, month:targetMonth, year:Number(targetYear)}, entry);
   const auditRec = { ts: entry.editedAt, name: currentUser.full_name, role: currentUser.role, district:d, church:c, month:targetMonth, year:Number(targetYear), device: entry.device, total: entryTotal(entry), status: entryStatus(entry) };
   auditLog.push(auditRec); await fsAddAudit(auditRec);
@@ -1322,11 +1366,11 @@ let userDistrictsCache = {}; // userId -> [districts]
 async function loadUsers(){
   const statusEl = document.getElementById('usersStatus');
   setStatus(statusEl,'Loading…', false);
-  const { data, error } = await supabase.from('profiles').select('*').order('created_at', {ascending:false});
-  if(error){ setStatus(statusEl, error.message, true); return; }
-  usersCache = data||[];
-  const { data: uda } = await supabase.from('user_district_access').select('user_id,district');
-  const { data: ascope } = await supabase.from('admin_scope').select('admin_id,district,system_wide');
+  let data, uda, ascope;
+  try{
+    [data, uda, ascope] = await Promise.all([pageAll('profiles'), pageAll('user_district_access','id,user_id,district'), pageAll('admin_scope','id,admin_id,district,system_wide')]);
+  }catch(error){ setStatus(statusEl, error.message || 'Could not load users.', true); return; }
+  usersCache = data.sort((a,b)=> (a.created_at<b.created_at?1:a.created_at>b.created_at?-1:0));
   userDistrictsCache = {};
   (uda||[]).forEach(r=>{ (userDistrictsCache[r.user_id] ||= []).push(r.district); });
   (ascope||[]).forEach(r=>{ (userDistrictsCache[r.admin_id] ||= []); if(r.system_wide) userDistrictsCache[r.admin_id]=['ALL']; else if(!userDistrictsCache[r.admin_id].includes('ALL')) userDistrictsCache[r.admin_id].push(r.district); });
@@ -1617,8 +1661,8 @@ async function loadOverview(){
     ];
     KPI_ICONS = { 'My Districts':'map', 'My Churches':'church', 'Reported This Month':'check-circle', 'Outstanding':'clock' };
   } else {
-    const { data: profiles } = await supabase.from('profiles').select('role,status');
-    const rows = profiles || [];
+    let rows = [];
+    try{ rows = await pageAll('profiles','id,role,status'); }catch(e){ console.error(e); }
     kpis = [
       ['Total Users', rows.length],
       ['Audit Users', rows.filter(r=>r.role==='audit_user').length],
@@ -2509,6 +2553,8 @@ async function openEntryFor(d, c, m, y){
     yearSelect.value = String(y);
   });
 }
+// Offline banner, 'could not load' warnings with Retry, and a safety net for unexpected errors (see src/health.js).
+const health = createHealth({ onReconnect: async ()=>{ await refreshEntries(); } });
 const notifications = createNotifications({
   getSupabase: ()=> supabase, getUser: ()=> currentUser, getState: ()=> state,
   MONTHS, FIRST_YEAR, keyFor, entryStatus, entryTotal, inMyScope, scopedDistrictNames, scopedChurches, computeMonthProgress,
