@@ -1,0 +1,77 @@
+/* STARSYS · Fluent direction — light mode theme layer.
+   Applied when <body> carries the "fluent" class (set in index.html). Dark mode is unchanged.
+   Tokens follow Fluent 2: neutral chrome, one brand blue, 4 px radii, 1 px strokes. */
+
+html:not(.dark) body.fluent {
+  --fl-brand: #0f5fa8; --fl-brand-dk: #0f3e6b; --fl-bg: #f5f5f5;
+  --fl-surface: #fff; --fl-stroke: #e0e0e0; --fl-text: #242424; --fl-subtle: #616161;
+  font-family: "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"DM Sans",sans-serif;
+  color: var(--fl-text); background: var(--fl-bg);
+}
+html:not(.dark) body.fluent .bg-paper { background-color: var(--fl-bg); }
+
+/* sidebar */
+html:not(.dark) body.fluent #sidebar { background: #ececec; color: #424242; border-right: 1px solid var(--fl-stroke); }
+html:not(.dark) body.fluent #sidebar .nav-link { color: #424242; border-radius: 0; }
+html:not(.dark) body.fluent #sidebar .nav-link:hover { background: #e2e2e2; color: var(--fl-text); }
+html:not(.dark) body.fluent #sidebar .nav-link.active { background: #fff; color: var(--fl-brand-dk); font-weight: 600; }
+html:not(.dark) body.fluent #sidebar .nav-link::before { background: var(--fl-brand); width: 3px; }
+html:not(.dark) body.fluent #sidebar .nav-link.active::before { transform: scaleY(1); }
+html:not(.dark) body.fluent #sidebar h2, html:not(.dark) body.fluent #sidebar .text-paper { color: var(--fl-brand-dk); }
+html:not(.dark) body.fluent #sidebar [class*="text-ink-5"], html:not(.dark) body.fluent #sidebar [class*="text-ink-4"] { color: var(--fl-subtle); }
+html:not(.dark) body.fluent #sidebar [class*="border-"] { border-color: #dcdcdc; }
+html:not(.dark) body.fluent #sidebar #profileChip:hover { background: #e2e2e2; }
+
+/* top bar */
+html:not(.dark) body.fluent header.sticky { background: var(--fl-brand-dk); border-bottom: 0; color: #fff; backdrop-filter: none; }
+html:not(.dark) body.fluent header.sticky #page-title { color: #fff; text-transform: none; letter-spacing: 0; font-size: .9375rem; font-weight: 600; }
+html:not(.dark) body.fluent header.sticky button { color: #cde0f5; }
+html:not(.dark) body.fluent header.sticky button:hover { color: #fff; background: #ffffff1f; }
+html:not(.dark) body.fluent header.sticky #syncStatusLine { color: #cde0f5; }
+html:not(.dark) body.fluent header.sticky .notif-badge { box-shadow: 0 0 0 2px var(--fl-brand-dk); }
+
+/* controls and surfaces */
+html:not(.dark) body.fluent .rounded-sm { border-radius: 4px; }
+html:not(.dark) body.fluent .panel { border-radius: 6px; border-color: var(--fl-stroke); box-shadow: 0 1px 2px #0000000e; }
+html:not(.dark) body.fluent .btn-primary { background: var(--fl-brand); border-color: var(--fl-brand); color: #fff; border-radius: 4px; text-transform: none; letter-spacing: 0; }
+html:not(.dark) body.fluent .btn-primary:hover { background: #0c4d8a; border-color: #0c4d8a; }
+html:not(.dark) body.fluent .btn-ghost { border-radius: 4px; border-color: #c8c8c8; text-transform: none; letter-spacing: 0; }
+html:not(.dark) body.fluent .input-field { border-radius: 4px; border-color: #c8c8c8; background: #fff; }
+html:not(.dark) body.fluent .input-field:focus { border-color: var(--fl-brand); box-shadow: 0 0 0 1px var(--fl-brand); outline: 0; }
+html:not(.dark) body.fluent th { background: #fafafa; color: var(--fl-subtle); font-weight: 600; }
+html:not(.dark) body.fluent table thead th { border-bottom: 2px solid var(--fl-stroke); }
+html:not(.dark) body.fluent .gen-row:hover { border-color: var(--fl-brand); }
+html:not(.dark) body.fluent .pill { border-radius: 4px; }
+html:not(.dark) body.fluent #saveBtn { background: var(--fl-brand); border-color: var(--fl-brand); color: #fff; border-radius: 4px; text-transform: none; letter-spacing: 0; }
+html:not(.dark) body.fluent #saveBtn:hover { background: #0c4d8a; }
+
+/* Overview: dark banner becomes a white card with a brand rule */
+html:not(.dark) body.fluent #tab-overview > div:first-child { background: #fff; border: 1px solid var(--fl-stroke); border-left: 4px solid var(--fl-brand); border-radius: 6px; padding: 20px 24px; margin-bottom: 20px; }
+html:not(.dark) body.fluent #tab-overview > div:first-child > div.absolute { display: none; }
+html:not(.dark) body.fluent #heroPeriod { color: var(--fl-subtle); text-transform: none; letter-spacing: .02em; font-size: .8125rem; font-weight: 600; }
+html:not(.dark) body.fluent #heroTitle { color: var(--fl-text); font-size: 1.5rem; }
+html:not(.dark) body.fluent #tab-overview > div:first-child p.text-ink-400 { color: var(--fl-subtle); }
+html:not(.dark) body.fluent #heroEntryBtn { background: var(--fl-brand); border-color: var(--fl-brand); color: #fff; text-transform: none; letter-spacing: 0; font-size: .8125rem; border-radius: 4px; }
+html:not(.dark) body.fluent #heroEntryBtn:hover { background: #0c4d8a; }
+html:not(.dark) body.fluent #heroExportBtn { background: #fff; border-color: #c8c8c8; color: var(--fl-text); text-transform: none; letter-spacing: 0; font-size: .8125rem; border-radius: 4px; }
+html:not(.dark) body.fluent #heroExportBtn:hover { border-color: var(--fl-brand); color: var(--fl-brand-dk); }
+
+/* KPI cards: calm labels, readable numbers, light-blue icon tiles */
+html:not(.dark) body.fluent #overviewKpis .panel { padding: 16px 18px; }
+html:not(.dark) body.fluent #overviewKpis .panel p.uppercase { text-transform: none; letter-spacing: 0; font-size: .75rem; font-weight: 600; color: var(--fl-subtle); }
+html:not(.dark) body.fluent .panel [class*="bg-ink-900"] { background: #e8f1fa; }
+html:not(.dark) body.fluent .panel [class*="bg-ink-900"] svg { color: var(--fl-brand); stroke: var(--fl-brand); }
+
+/* gold -> brand blue: links, dots, progress fills, ring */
+html:not(.dark) body.fluent .text-gold-500, html:not(.dark) body.fluent .text-gold-600 { color: var(--fl-brand) !important; }
+html:not(.dark) body.fluent .text-gold-400 { color: #3a7fc1 !important; }
+html:not(.dark) body.fluent .bg-gold-500, html:not(.dark) body.fluent [class*="bg-gold"] { background-color: var(--fl-brand) !important; }
+html:not(.dark) body.fluent .bg-gold-400 { background-color: #3a7fc1 !important; }
+html:not(.dark) body.fluent .bg-gold-300 { background-color: #6aaae4 !important; }
+html:not(.dark) body.fluent .border-gold-500 { border-color: var(--fl-brand) !important; }
+html:not(.dark) body.fluent .panel [style*="width:"] { background-color: var(--fl-brand) !important; }
+html:not(.dark) body.fluent #mpRing { stroke: var(--fl-brand) !important; }
+
+/* admin sub-tabs: active underline */
+html:not(.dark) body.fluent #adminSubtabs .text-gold-600, html:not(.dark) body.fluent #adminSubtabs .text-gold-500 { color: var(--fl-brand-dk) !important; }
+html:not(.dark) body.fluent #adminSubtabs button.border-b-2, html:not(.dark) body.fluent #adminSubtabs [aria-selected="true"] { border-color: var(--fl-brand) !important; color: var(--fl-brand-dk) !important; }
