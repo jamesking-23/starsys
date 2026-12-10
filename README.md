@@ -177,6 +177,19 @@ Notes:
 - The app still needs internet to reach Supabase; only the UI, fonts and icons are bundled.
 - Password-reset and verification emails open the hosted web app (see below), not the desktop app.
 
+### In-app updates
+
+From version 1.6.0 the desktop app can update itself: **Administration → My Profile → Software update →
+Check for updates**, then **Download update** and **Restart and install**. The new version installs silently
+over the old one (no uninstall needed) and the app reopens; settings and the saved sign-in are kept.
+The card is only shown in the desktop app; the web app is always current.
+
+How it works: `electron/updater.cjs` (electron-updater) reads the latest **GitHub Release** of this repo.
+A release only counts as an update if it carries `latest.yml`, the `.exe` and its `.exe.blockmap`; the
+workflow attaches all three when you push a version tag, so publishing an update is the same as a
+labelled release above (bump `version`, commit, push tag `vX.Y.Z`). Drafts and pre-releases are ignored.
+Copies older than 1.6.0 have no updater: install 1.6.0 once by hand (it installs over the old version).
+
 ### App icon
 
 The icon is a still frame of the rotating seal. Sources live in `build/icon.svg` (large sizes, with the

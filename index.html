@@ -821,6 +821,37 @@
                                     <p class="text-xs text-ink-500 dark:text-ink-400 mt-3">Make text larger across the whole app. Applies instantly and is remembered on this device.</p>
                                 </div>
                             </div>
+                            <div id="updateCard" class="panel rounded-xl" style="display:none">
+                                <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3">
+                                        <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i></span>
+                                        <h3 class="text-sm font-semibold dark:text-paper">Software update</h3>
+                                    </div>
+                                    <span id="updVersion" class="text-xs text-m3-on-surface-variant"></span>
+                                </div>
+                                <div class="p-6 space-y-4">
+                                    <div class="flex items-start gap-3">
+                                        <span id="updIcon" class="w-10 h-10 rounded-full bg-m3-surface-container-high text-m3-on-surface-variant flex items-center justify-center flex-shrink-0"><i data-lucide="check-circle" class="w-5 h-5"></i></span>
+                                        <div class="min-w-0 flex-1">
+                                            <p id="updTitle" class="text-sm font-semibold text-m3-on-surface">Check for a newer version</p>
+                                            <p id="updSub" class="text-xs text-m3-on-surface-variant mt-0.5">Updates install over this copy. Your settings and saved sign-in stay as they are.</p>
+                                        </div>
+                                    </div>
+                                    <div id="updProgress" class="space-y-1.5" style="display:none">
+                                        <div class="h-1 rounded-full bg-m3-secondary-container overflow-hidden"><div id="updBar" class="h-full bg-m3-primary rounded-full transition-[width] duration-300" style="width:0%"></div></div>
+                                        <p id="updProgressText" class="text-xs text-m3-on-surface-variant"></p>
+                                    </div>
+                                    <details id="updNotesWrap" class="text-xs text-m3-on-surface-variant" style="display:none">
+                                        <summary class="cursor-pointer font-medium text-m3-primary">What's new</summary>
+                                        <p id="updNotes" class="mt-2 whitespace-pre-line leading-relaxed"></p>
+                                    </details>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button id="updCheckBtn" type="button" class="btn-secondary px-5 py-2 flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4"></i>Check for updates</button>
+                                        <button id="updDownloadBtn" type="button" class="btn-primary px-5 py-2 flex items-center gap-2" style="display:none"><i data-lucide="download" class="w-4 h-4"></i>Download update</button>
+                                        <button id="updInstallBtn" type="button" class="btn-primary px-5 py-2 flex items-center gap-2" style="display:none"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>Restart and install</button>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="panel rounded-xl">
                                 <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
                                     <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="lock-keyhole" class="w-3.5 h-3.5"></i></span>

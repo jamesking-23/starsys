@@ -17,6 +17,7 @@ import '@fontsource/fraunces/latin-400-italic.css';
 import { createClient } from '@supabase/supabase-js';
 import ExcelJS from 'exceljs';
 import { refreshIcons } from './icons.js';
+import { initUpdates } from './updates.js';
 import { createNotifications } from './notifications.js';
 import { createSessionGuard } from './session.js';
 import { createEmailSuggest } from './emailSuggest.js';
@@ -606,6 +607,7 @@ document.querySelectorAll('.admin-tab').forEach(b=> b.addEventListener('click', 
 document.querySelectorAll('[data-goto-tab]').forEach(b=> b.addEventListener('click', ()=> activateTab(b.dataset.gotoTab)));
 const _heroEntry=document.getElementById('heroEntryBtn'); if(_heroEntry) _heroEntry.addEventListener('click', ()=> activateTab('tab-entry'));
 const _heroExport=document.getElementById('heroExportBtn'); if(_heroExport) _heroExport.addEventListener('click', ()=> activateTab('tab-export'));
+initUpdates(); // desktop app only: My Profile > Software update
 
 async function loadMyScope(profile){
   myScope = [];

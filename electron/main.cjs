@@ -3,6 +3,7 @@
 // fonts and icons are bundled for offline loading.
 const { app, BrowserWindow, Menu, shell, ipcMain } = require('electron');
 const { register: registerPrinting } = require('./printing.cjs');
+const { register: registerUpdater } = require('./updater.cjs');
 const path = require('path');
 
 // Windows needs this for notifications to show the app name and icon (matches appId in electron-builder.yml).
@@ -60,6 +61,7 @@ if (!app.requestSingleInstanceLock()) {
 
   app.whenReady().then(() => {
     registerPrinting(ipcMain);
+    registerUpdater(ipcMain);
     Menu.setApplicationMenu(null);
     createWindow();
     app.on('activate', () => {

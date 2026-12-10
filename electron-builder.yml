@@ -7,12 +7,21 @@ directories:
 
 # Only the built web app, the Electron entry point and the window icon go into the package.
 # (Vite bundles every library the UI needs into dist/, so the libraries are build-time devDependencies and
-# electron-builder ships no node_modules. Only add something to "dependencies" if electron/*.cjs requires it.)
+# electron-builder ships only the runtime dependencies (electron-updater). Only add something to "dependencies" if electron/*.cjs requires it.)
 files:
   - dist/**
   - electron/**
   - build/icon.png
   - package.json
+
+# In-app updates (electron-updater) read releases of this GitHub repo. The build writes latest.yml next to the
+# installer; the CI attaches both to the release on version-tag pushes. Nothing is uploaded by electron-builder
+# itself (the workflow builds with --publish never).
+publish:
+  provider: github
+  owner: jamesking-23
+  repo: starsys
+  releaseType: release
 
 # Output name carries the version from package.json, e.g. Starsys-Setup-v1.1.0.exe
 artifactName: Starsys-Setup-v${version}.${ext}
