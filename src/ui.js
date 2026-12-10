@@ -38,7 +38,7 @@ import { refreshIcons } from './icons.js';
                     var dark = !document.documentElement.classList.contains('dark');
                     document.documentElement.classList.toggle('dark', dark);
                     try{ localStorage.setItem('theme', dark?'dark':'light'); }catch(e){}
-                    var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.setAttribute('content', dark?'#000000':'#faf8f3');
+                    var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.setAttribute('content', dark?'#141218':'#f2ecf4');
                 }));
                 (function(){
                     var sl=document.getElementById('fontSizeSlider'), val=document.getElementById('fontSizeValue'), rs=document.getElementById('fontSizeReset');

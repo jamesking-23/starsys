@@ -11,79 +11,79 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="theme-color" content="#141210">
+    <meta name="theme-color" content="#f2ecf4">
 </head>
-<body class="bg-paper dark:bg-ink-950 text-ink-900 dark:text-ink-100 min-h-screen transition-colors duration-200">
+<body class="bg-m3-canvas text-ink-900 dark:text-ink-100 min-h-screen transition-colors duration-200">
 
     <!-- ==================== AUTH VIEWS ==================== -->
 
     <!-- Backend configuration banner (only shown if Supabase is not configured) -->
-    <div id="configBanner" class="fixed inset-0 z-[70] items-center justify-center p-4 bg-paper dark:bg-ink-950" style="display:none">
-        <div class="max-w-md w-full panel rounded-sm p-8 text-center">
-            <div class="w-12 h-12 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-sm flex items-center justify-center mx-auto mb-5"><i data-lucide="alert-triangle" class="w-5 h-5 text-red-700 dark:text-red-400"></i></div>
+    <div id="configBanner" class="fixed inset-0 z-[70] items-center justify-center p-4 bg-m3-canvas" style="display:none">
+        <div class="max-w-md w-full panel rounded-xl p-8 text-center">
+            <div class="w-12 h-12 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl flex items-center justify-center mx-auto mb-5"><i data-lucide="alert-triangle" class="w-5 h-5 text-red-700 dark:text-red-400"></i></div>
             <h2 class="text-lg font-semibold mb-2 dark:text-paper">Backend Not Configured</h2>
             <p id="configBannerText" class="text-xs text-ink-500 dark:text-ink-400 leading-relaxed"></p>
         </div>
     </div>
 
     <!-- Setup View -->
-    <div id="view-setup" class="view min-h-screen items-center justify-center p-4 fade-in bg-paper dark:bg-ink-950">
+    <div id="view-setup" class="view min-h-screen items-center justify-center p-4 fade-in bg-m3-canvas">
         <div class="w-full max-w-lg">
             <div class="text-center mb-8">
                 <div class="inline-flex items-center gap-3 mb-4">
                     <div class="starsys-logo" style="width:88px;height:88px"></div>
                 </div>
-                <h1 class="text-2xl font-bold text-ink-900 dark:text-paper tracking-tight">STARSYS</h1>
-                <p class="text-[0.625rem] text-ink-500 dark:text-ink-400 uppercase tracking-[0.2em] mt-1">Financial Reporting</p>
+                <h1 class="text-[2rem] font-normal text-m3-on-surface">Starsys</h1>
+                <p class="text-xs text-ink-500 dark:text-ink-400 mt-1">Financial Reporting</p>
             </div>
-            <div class="panel rounded-sm p-8">
+            <div class="panel rounded-xl p-8">
                 <h2 class="text-xl font-semibold mb-1 text-center dark:text-paper">Initialize Your System</h2>
                 <p class="text-ink-500 dark:text-ink-400 text-sm text-center mb-6">This application has not been set up yet. Let's create the primary system administrator.</p>
                 <div class="space-y-5">
-                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Full Name</label><input id="setupName" type="text" placeholder="Enter your full name" class="input-field w-full px-4 py-3 rounded-sm text-sm"><span class="auth-error" id="setupError"></span></div>
-                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Email Address</label><input id="setupEmail" type="email" placeholder="admin@organization.org" class="input-field w-full px-4 py-3 rounded-sm text-sm"></div>
+                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Full Name</label><input id="setupName" type="text" placeholder="Enter your full name" class="input-field w-full px-4 py-3 rounded-xl text-sm"><span class="auth-error" id="setupError"></span></div>
+                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Email Address</label><input id="setupEmail" type="email" placeholder="admin@organization.org" class="input-field w-full px-4 py-3 rounded-xl text-sm"></div>
                     <div class="grid grid-cols-2 gap-4">
-                        <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Password</label><input id="setupPassword" type="password" placeholder="••••••••" class="input-field w-full px-4 py-3 rounded-sm text-sm"></div>
-                        <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Confirm Password</label><input id="setupConfirm" type="password" placeholder="••••••••" class="input-field w-full px-4 py-3 rounded-sm text-sm"></div>
+                        <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Password</label><input id="setupPassword" type="password" placeholder="••••••••" class="input-field w-full px-4 py-3 rounded-xl text-sm"></div>
+                        <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Confirm Password</label><input id="setupConfirm" type="password" placeholder="••••••••" class="input-field w-full px-4 py-3 rounded-xl text-sm"></div>
                     </div>
-                    <button id="setupBtn" class="btn-gold w-full py-3 font-semibold text-sm uppercase tracking-wider mt-2">Create Sys Admin &amp; Initialize System</button>
+                    <button id="setupBtn" class="btn-gold w-full py-3 font-semibold text-sm mt-2">Create Sys Admin &amp; Initialize System</button>
                 </div>
                 <div class="mt-6 pt-6 border-t border-ink-200 dark:border-ink-800 flex items-start gap-3">
                     <i data-lucide="info" class="w-4 h-4 text-gold-500 flex-shrink-0 mt-0.5"></i>
                     <p class="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">This account becomes the Sys Admin. This screen only appears once — after setup, the system requires normal sign-in for everyone, including you.</p>
                 </div>
             </div>
-            <p class="text-center text-ink-500 dark:text-ink-500 text-[0.625rem] mt-8 uppercase tracking-widest">© 2026 Starsys Financial Systems</p>
+            <p class="text-center text-ink-500 dark:text-ink-500 text-xs mt-8">© 2026 Starsys Financial Systems</p>
         </div>
     </div>
 
     <!-- Sign In View -->
-    <div id="view-signin" class="view active min-h-screen items-center justify-center p-4 fade-in bg-paper dark:bg-ink-950">
+    <div id="view-signin" class="view active min-h-screen items-center justify-center p-4 fade-in bg-m3-canvas">
         <div class="w-full max-w-md">
             <div class="text-center mb-8">
                 <div class="inline-flex items-center gap-3 mb-4">
                     <div class="starsys-logo" style="width:88px;height:88px"></div>
                 </div>
-                <h1 class="text-2xl font-bold text-ink-900 dark:text-paper tracking-tight">STARSYS</h1>
-                <p class="text-[0.625rem] text-ink-500 dark:text-ink-400 uppercase tracking-[0.2em] mt-1">Financial Reporting</p>
+                <h1 class="text-[2rem] font-normal text-m3-on-surface">Starsys</h1>
+                <p class="text-xs text-ink-500 dark:text-ink-400 mt-1">Financial Reporting</p>
             </div>
-            <div class="panel rounded-sm p-8">
+            <div class="panel rounded-xl p-8">
                 <h2 class="text-xl font-semibold mb-1 text-center dark:text-paper">Sign in to your account.</h2>
                 <p class="text-ink-500 dark:text-ink-400 text-sm text-center mb-6">Welcome to Starsys Financial Reporting.</p>
                 <div class="space-y-5">
                     <div>
-                        <label for="loginEmail" class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Email</label>
-                        <div class="relative"><input id="loginEmail" type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="you@organization.org" class="input-field w-full px-4 py-3 rounded-sm text-sm"></div>
+                        <label for="loginEmail" class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Email</label>
+                        <div class="relative"><input id="loginEmail" type="email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="you@organization.org" class="input-field w-full px-4 py-3 rounded-xl text-sm"></div>
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <label for="loginPassword" class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 uppercase tracking-wider">Password</label>
-                            <button id="gotoForgot" class="text-[0.6875rem] text-gold-600 hover:text-gold-500 font-medium">Forgot Password?</button>
+                            <label for="loginPassword" class="block text-xs font-medium text-ink-700 dark:text-ink-300">Password</label>
+                            <button id="gotoForgot" class="text-xs text-m3-primary hover:underline font-medium">Forgot Password?</button>
                         </div>
-                        <input id="loginPassword" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" class="input-field w-full px-4 py-3 rounded-sm text-sm">
+                        <input id="loginPassword" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" class="input-field w-full px-4 py-3 rounded-xl text-sm">
                         <span class="auth-error" id="loginError"></span>
                     </div>
-                    <button id="loginBtn" class="btn-primary w-full py-3 font-semibold text-sm uppercase tracking-wider">Sign In</button>
+                    <button id="loginBtn" class="btn-primary w-full py-3 font-semibold text-sm">Sign In</button>
                 </div>
                 <div class="divider my-6"></div>
                 <p class="text-center text-sm text-ink-600 dark:text-ink-400">Don't have an account? <button id="gotoRegister" class="text-ink-900 dark:text-paper font-semibold hover:text-gold-600">Register as Audit User →</button></p>
@@ -92,33 +92,33 @@
     </div>
 
     <!-- Register View -->
-    <div id="view-register" class="view min-h-screen items-center justify-center p-4 fade-in bg-paper dark:bg-ink-950">
+    <div id="view-register" class="view min-h-screen items-center justify-center p-4 fade-in bg-m3-canvas">
         <div class="w-full max-w-md">
             <div class="text-center mb-8">
                 <div class="inline-flex items-center gap-3 mb-4">
                     <div class="starsys-logo" style="width:56px;height:56px"></div>
-                    <div class="text-left"><h1 class="text-base font-bold tracking-tight dark:text-paper">STARSYS</h1><p class="text-[0.5625rem] text-ink-500 dark:text-ink-400 uppercase tracking-[0.2em]">Financial Reporting</p></div>
+                    <div class="text-left"><h1 class="text-base font-bold tracking-tight dark:text-paper">STARSYS</h1><p class="text-xs text-ink-500 dark:text-ink-400">Financial Reporting</p></div>
                 </div>
             </div>
-            <div class="panel rounded-sm p-8">
+            <div class="panel rounded-xl p-8">
                 <h2 class="text-xl font-semibold mb-1 dark:text-paper">Create Audit User Account</h2>
                 <p class="text-ink-500 dark:text-ink-400 text-sm mb-6">Register to access Starsys Financial Reporting.</p>
                 <div class="space-y-4">
-                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Full Name</label><input id="regName" type="text" class="input-field w-full px-4 py-2.5 rounded-sm text-sm"></div>
-                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Email</label><input id="regEmail" type="email" class="input-field w-full px-4 py-2.5 rounded-sm text-sm"></div>
-                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Phone</label><input id="regPhone" type="tel" placeholder="+256 XXX XXX XXX" class="input-field w-full px-4 py-2.5 rounded-sm text-sm"></div>
+                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Full Name</label><input id="regName" type="text" class="input-field w-full px-4 py-2.5 rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Email</label><input id="regEmail" type="email" class="input-field w-full px-4 py-2.5 rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Phone</label><input id="regPhone" type="tel" placeholder="+256 XXX XXX XXX" class="input-field w-full px-4 py-2.5 rounded-xl text-sm"></div>
                     <div class="grid grid-cols-2 gap-3">
-                        <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Password</label><input id="regPassword" type="password" class="input-field w-full px-4 py-2.5 rounded-sm text-sm"></div>
-                        <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Confirm Password</label><input id="regConfirm" type="password" class="input-field w-full px-4 py-2.5 rounded-sm text-sm"></div>
+                        <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Password</label><input id="regPassword" type="password" class="input-field w-full px-4 py-2.5 rounded-xl text-sm"></div>
+                        <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Confirm Password</label><input id="regConfirm" type="password" class="input-field w-full px-4 py-2.5 rounded-xl text-sm"></div>
                     </div>
                     <label class="flex items-start gap-2 cursor-pointer pt-2">
-                        <input id="regTerms" type="checkbox" class="w-4 h-4 mt-0.5 rounded-sm border-ink-300 dark:border-ink-700 dark:bg-ink-900 accent-[#141210]">
+                        <input id="regTerms" type="checkbox" class="w-4 h-4 mt-0.5 rounded-xl border-ink-300 dark:border-ink-700 dark:bg-ink-900 accent-m3-primary">
                         <span class="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">I agree to the system's terms and data-use policy.</span>
                     </label>
                     <span class="auth-error" id="registerError"></span>
-                    <button id="registerBtn" class="btn-primary w-full py-3 font-semibold text-sm uppercase tracking-wider">Create Account</button>
+                    <button id="registerBtn" class="btn-primary w-full py-3 font-semibold text-sm">Create Account</button>
                 </div>
-                <div class="mt-5 p-3 bg-gold-50 dark:bg-gold-900/20 border border-gold-200 dark:border-gold-800 rounded-sm">
+                <div class="mt-5 p-3 bg-gold-50 dark:bg-gold-900/20 border border-gold-200 dark:border-gold-800 rounded-xl">
                     <p class="text-xs text-gold-800 dark:text-gold-400 flex items-start gap-2"><i data-lucide="alert-circle" class="w-3.5 h-3.5 flex-shrink-0 mt-0.5"></i><span>An administrator will verify and assign your district access after you register.</span></p>
                 </div>
                 <div class="mt-5 text-center"><p class="text-sm text-ink-600 dark:text-ink-400">Already have an account? <button id="gotoLoginFromRegister" class="text-ink-900 dark:text-paper font-semibold">Sign In</button></p></div>
@@ -127,16 +127,16 @@
     </div>
 
     <!-- Forgot Password View -->
-    <div id="view-forgot" class="view min-h-screen items-center justify-center p-4 fade-in bg-paper dark:bg-ink-950">
+    <div id="view-forgot" class="view min-h-screen items-center justify-center p-4 fade-in bg-m3-canvas">
         <div class="w-full max-w-md">
-            <div class="panel rounded-sm p-8">
-                <div class="w-12 h-12 bg-ink-900 dark:bg-ink-800 rounded-sm flex items-center justify-center mb-5"><i data-lucide="key-round" class="w-5 h-5 text-gold-400"></i></div>
+            <div class="panel rounded-xl p-8">
+                <div class="w-14 h-14 bg-m3-secondary-container text-m3-on-secondary-container rounded-2xl flex items-center justify-center mb-5"><i data-lucide="key-round" class="w-5 h-5 text-gold-400"></i></div>
                 <h2 class="text-xl font-semibold mb-1 dark:text-paper">Forgot Password</h2>
                 <p class="text-ink-500 dark:text-ink-400 text-sm mb-6">Enter your registered email and we'll send a reset link.</p>
                 <div class="space-y-4">
-                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Email</label><input id="forgotEmail" type="email" class="input-field w-full px-4 py-3 rounded-sm text-sm"></div>
+                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Email</label><input id="forgotEmail" type="email" class="input-field w-full px-4 py-3 rounded-xl text-sm"></div>
                     <p class="status-line" id="forgotStatus"></p>
-                    <button id="forgotBtn" class="btn-primary w-full py-3 font-semibold text-sm uppercase tracking-wider">Send Reset Link</button>
+                    <button id="forgotBtn" class="btn-primary w-full py-3 font-semibold text-sm">Send Reset Link</button>
                 </div>
                 <button id="gotoLoginFromForgot" class="mt-6 text-sm text-ink-600 dark:text-ink-400 hover:text-ink-900 dark:hover:text-paper flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>Return to Sign In</button>
             </div>
@@ -144,65 +144,68 @@
     </div>
 
     <!-- Reset Password View -->
-    <div id="view-reset" class="view min-h-screen items-center justify-center p-4 fade-in bg-paper dark:bg-ink-950">
+    <div id="view-reset" class="view min-h-screen items-center justify-center p-4 fade-in bg-m3-canvas">
         <div class="w-full max-w-md">
-            <div class="panel rounded-sm p-8">
-                <div class="w-12 h-12 bg-emerald-900 rounded-sm flex items-center justify-center mb-5"><i data-lucide="lock-keyhole" class="w-5 h-5 text-emerald-400"></i></div>
+            <div class="panel rounded-xl p-8">
+                <div class="w-12 h-12 bg-emerald-900 rounded-xl flex items-center justify-center mb-5"><i data-lucide="lock-keyhole" class="w-5 h-5 text-emerald-400"></i></div>
                 <h2 class="text-xl font-semibold mb-1 dark:text-paper">Reset Your Password</h2>
                 <p class="text-ink-500 dark:text-ink-400 text-sm mb-6">Choose a new password for your account.</p>
                 <div class="space-y-4">
-                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">New Password</label><input id="resetPassword" type="password" class="input-field w-full px-4 py-3 rounded-sm text-sm"></div>
-                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Confirm New Password</label><input id="resetConfirm" type="password" class="input-field w-full px-4 py-3 rounded-sm text-sm"><span class="auth-error" id="resetError"></span></div>
-                    <button id="resetBtn" class="btn-primary w-full py-3 font-semibold text-sm uppercase tracking-wider">Set New Password</button>
+                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">New Password</label><input id="resetPassword" type="password" class="input-field w-full px-4 py-3 rounded-xl text-sm"></div>
+                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Confirm New Password</label><input id="resetConfirm" type="password" class="input-field w-full px-4 py-3 rounded-xl text-sm"><span class="auth-error" id="resetError"></span></div>
+                    <button id="resetBtn" class="btn-primary w-full py-3 font-semibold text-sm">Set New Password</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Verification / Notice View -->
-    <div id="view-verification-notice" class="view min-h-screen items-center justify-center p-4 fade-in bg-paper dark:bg-ink-950">
+    <div id="view-verification-notice" class="view min-h-screen items-center justify-center p-4 fade-in bg-m3-canvas">
         <div class="w-full max-w-md">
-            <div class="panel rounded-sm p-8 text-center">
+            <div class="panel rounded-xl p-8 text-center">
                 <div class="w-16 h-16 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-full flex items-center justify-center mx-auto mb-5"><i data-lucide="mail-check" class="w-7 h-7 text-emerald-700 dark:text-emerald-400"></i></div>
                 <h2 id="noticeTitle" class="text-xl font-semibold mb-2 dark:text-paper">Notice</h2>
                 <p id="noticeBody" class="text-ink-500 dark:text-ink-400 text-sm mb-6 leading-relaxed">Your email address is not yet verified. Some features may be limited.</p>
                 <div class="space-y-2">
-                    <button id="noticeResendBtn" class="btn-primary w-full py-3 font-semibold text-sm uppercase tracking-wider">Resend Verification Email</button>
-                    <button id="noticeLogoutBtn" class="w-full py-3 border border-ink-200 dark:border-ink-800 text-ink-700 dark:text-ink-300 font-medium rounded-sm text-sm hover:bg-ink-50 dark:hover:bg-ink-800">Return to Sign In</button>
+                    <button id="noticeResendBtn" class="btn-primary w-full py-3 font-semibold text-sm">Resend Verification Email</button>
+                    <button id="noticeLogoutBtn" class="w-full py-3 border border-ink-200 dark:border-ink-800 text-ink-700 dark:text-ink-300 font-medium rounded-xl text-sm hover:bg-ink-50 dark:hover:bg-ink-800">Return to Sign In</button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- ==================== MAIN DASHBOARD ==================== -->
-    <div id="view-dashboard" class="view min-h-screen bg-paper dark:bg-ink-950 transition-colors duration-200">
+    <div id="view-dashboard" class="view min-h-screen bg-m3-canvas transition-colors duration-200">
 
         <!-- LEFT SIDEBAR NAVIGATION -->
-        <aside id="sidebar" class="w-64 bg-ink-950 dark:bg-black text-ink-100 flex-col border-r border-ink-800 hidden md:flex flex-shrink-0 transition-colors duration-200">
-            <div class="p-6 border-b border-ink-800">
+        <aside id="sidebar" class="w-[288px] flex-col hidden md:flex flex-shrink-0 transition-colors duration-200">
+            <div class="px-6 pt-6 pb-4">
                 <div class="flex items-center gap-3">
-                    <div class="starsys-logo" data-variant="side" style="width:34px;height:34px"></div>
-                    <div><h2 class="text-sm font-bold tracking-tight text-paper">STARSYS</h2><p class="text-[0.5625rem] text-ink-500 uppercase tracking-[0.2em]">District Reporting</p></div>
+                    <div class="starsys-logo" data-variant="side" style="width:36px;height:36px"></div>
+                    <div><h2 class="text-base font-semibold text-m3-on-surface leading-tight">Starsys</h2><p class="text-xs text-m3-on-surface-variant">District reporting</p></div>
                 </div>
             </div>
-            <nav id="mainTabs" class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
-                <button data-tab="overview" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-ink-400 rounded-sm"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>Overview</button>
-                <button data-tab="entry" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-ink-400 rounded-sm"><i data-lucide="file-plus" class="w-4 h-4"></i>Data Entry</button>
-                <button data-tab="progress" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-ink-400 rounded-sm"><i data-lucide="bar-chart-3" class="w-4 h-4"></i>Progress</button>
-                <button data-tab="export" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-ink-400 rounded-sm"><i data-lucide="download" class="w-4 h-4"></i>Export</button>
-                <div id="navAdminGroup" class="pt-6">
-                    <p id="navAdminEyebrow" class="px-3 mb-2 text-[0.625rem] font-semibold text-ink-500 uppercase tracking-wider">Administration</p>
-                    <button data-tab="admin" class="nav-link w-full flex items-center gap-3 px-3 py-2.5 text-sm text-ink-400 rounded-sm"><i data-lucide="settings" class="w-4 h-4"></i>Administration</button>
+            <div class="px-4 pb-4">
+                <button id="navNewEntryBtn" data-goto-tab="tab-entry" class="nav-fab"><i data-lucide="pen-line" class="w-5 h-5"></i>New entry</button>
+            </div>
+            <nav id="mainTabs" class="flex-1 overflow-y-auto pb-6 px-3 space-y-0.5">
+                <button data-tab="overview" class="nav-link w-full flex items-center"><i data-lucide="layout-dashboard" class="w-5 h-5"></i>Overview</button>
+                <button data-tab="entry" class="nav-link w-full flex items-center"><i data-lucide="file-plus" class="w-5 h-5"></i>Data entry</button>
+                <button data-tab="progress" class="nav-link w-full flex items-center"><i data-lucide="bar-chart-3" class="w-5 h-5"></i>Progress</button>
+                <button data-tab="export" class="nav-link w-full flex items-center"><i data-lucide="download" class="w-5 h-5"></i>Export</button>
+                <div id="navAdminGroup" class="pt-4 mt-3 border-t border-m3-outline-variant">
+                    <p id="navAdminEyebrow" class="nav-eyebrow px-4 pt-2 pb-2">Administration</p>
+                    <button data-tab="admin" class="nav-link w-full flex items-center"><i data-lucide="settings" class="w-5 h-5"></i>Administration</button>
                 </div>
             </nav>
-            <div class="p-4 border-t border-ink-800">
-                <div id="profileChip" class="flex items-center gap-3 px-2 py-2 -mx-1 rounded-sm cursor-pointer hover:bg-white/5 transition-colors" role="button" tabindex="0" title="Open my profile" aria-label="Open my profile">
+            <div class="p-3">
+                <div id="profileChip" class="flex items-center gap-3 px-3 py-2.5 rounded-full cursor-pointer bg-m3-card hover:bg-m3-on-surface/[0.08] transition-colors" role="button" tabindex="0" title="Open my profile" aria-label="Open my profile">
                     <div id="chipAvatar" class="flex-shrink-0"></div>
                     <div class="min-w-0 flex-1">
-                        <p id="chipName" class="text-xs font-medium text-paper truncate">—</p>
-                        <p id="chipEmail" class="text-[0.625rem] text-ink-500 truncate">—</p>
+                        <p id="chipName" class="text-sm font-medium text-m3-on-surface truncate">—</p>
+                        <p id="chipEmail" class="text-xs text-m3-on-surface-variant truncate">—</p>
                     </div>
-                    <button id="logoutBtn" class="p-1.5 text-ink-500 hover:text-paper transition-colors flex-shrink-0" title="Sign out"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+                    <button id="logoutBtn" class="m3-iconbtn flex-shrink-0" title="Sign out"><i data-lucide="log-out" class="w-5 h-5"></i></button>
                 </div>
             </div>
         </aside>
@@ -212,19 +215,19 @@
         <main class="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
 
             <!-- Top Header -->
-            <header class="sticky top-0 z-10 bg-paper/90 dark:bg-ink-950/90 backdrop-blur-sm border-b border-ink-200 dark:border-ink-800 px-6 lg:px-8 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-3 min-w-0">
-                    <button id="sidebarToggleBtn" class="md:hidden p-2 -ml-2 text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-paper"><i data-lucide="menu" class="w-5 h-5"></i></button>
-                    <h1 id="page-title" class="text-sm font-semibold tracking-wide uppercase text-ink-600 dark:text-ink-300 truncate">Overview</h1>
+            <header class="m3-appbar sticky top-0 z-10 backdrop-blur-sm px-4 lg:px-8 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button id="sidebarToggleBtn" class="md:hidden m3-iconbtn -ml-1"><i data-lucide="menu" class="w-5 h-5"></i></button>
+                    <h1 id="page-title" class="text-[1.375rem] font-normal text-m3-on-surface truncate">Overview</h1>
                 </div>
-                <div class="flex items-center gap-3">
-                    <div class="hidden sm:flex items-center gap-1.5 px-1 py-1 max-w-[280px]">
-                        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse flex-shrink-0"></span>
-                        <span id="syncStatusLine" class="text-[0.625rem] text-ink-500 dark:text-ink-400 font-medium truncate">Connecting…</span>
+                <div class="flex items-center gap-1">
+                    <div class="m3-chip hidden sm:inline-flex max-w-[300px] mr-2">
+                        <span class="w-2 h-2 bg-m3-success rounded-full animate-pulse flex-shrink-0"></span>
+                        <span id="syncStatusLine" class="truncate">Connecting…</span>
                     </div>
-                    <button id="themeQuickBtn" class="js-theme-toggle p-2 text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-paper transition-colors" title="Toggle light / dark mode" aria-label="Toggle light / dark mode"><i data-lucide="sun-moon" class="w-4 h-4"></i></button>
-                    <button id="notifBtn" class="relative p-2 text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-paper transition-colors" title="Notifications" aria-label="Notifications">
-                        <i data-lucide="bell" class="w-4 h-4"></i>
+                    <button id="themeQuickBtn" class="js-theme-toggle m3-iconbtn" title="Toggle light / dark mode" aria-label="Toggle light / dark mode"><i data-lucide="sun-moon" class="w-5 h-5"></i></button>
+                    <button id="notifBtn" class="relative m3-iconbtn" title="Notifications" aria-label="Notifications">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
                         <span id="notifBadge" class="notif-badge" hidden>0</span>
                         <span id="notifRing" class="notif-ring" hidden title="You have open to-dos"></span>
                     </button>
@@ -236,35 +239,38 @@
 
             <!-- ===== TAB: Overview ===== -->
             <section id="tab-overview" class="tab-content fade-in">
-                <div class="bg-ink-950 dark:bg-black rounded-sm p-8 mb-8 relative overflow-hidden border border-ink-800">
-                    <div class="absolute -right-20 -top-20 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="relative">
-                        <p class="text-[0.625rem] font-semibold text-gold-400 uppercase tracking-[0.2em] mb-3" id="heroPeriod">Starsys Financial Reporting</p>
-                        <h2 id="heroTitle" class="text-2xl lg:text-3xl font-semibold text-paper mb-2">2026 Reporting Period</h2>
-                        <p class="text-sm text-ink-400 max-w-xl leading-relaxed"><span id="heroStats">District offertory reporting for the local church — tithes, combined and special offerings captured monthly and exported to SunPlus and Management formats.</span></p>
-                        <div class="flex flex-wrap items-center gap-3 mt-6">
-                            <button id="heroEntryBtn" class="btn-gold px-5 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider flex items-center gap-2"><i data-lucide="file-plus" class="w-4 h-4"></i>New Entry</button>
-                            <button id="heroExportBtn" class="px-5 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider border border-ink-700 text-ink-300 hover:text-paper hover:border-ink-500 transition-colors flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Export</button>
+                <div class="panel p-6 lg:p-8 mb-6 flex flex-col sm:flex-row sm:items-center gap-6 lg:gap-8">
+                    <div class="relative w-28 h-28 flex-shrink-0" aria-hidden="true">
+                        <svg viewBox="0 0 120 120" class="w-28 h-28 -rotate-90"><circle cx="60" cy="60" r="50" fill="none" stroke-width="10" class="stroke-m3-secondary-container"/><circle id="heroRingVal" cx="60" cy="60" r="50" fill="none" stroke-width="10" stroke-linecap="round" class="stroke-m3-primary" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition:stroke-dashoffset .9s cubic-bezier(.2,0,0,1)"/></svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="heroPct" class="stat-num text-2xl font-semibold text-m3-on-surface">—</span><span class="text-[0.6875rem] text-m3-on-surface-variant">this year</span></div>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-medium text-m3-primary mb-1" id="heroPeriod">Starsys Financial Reporting</p>
+                        <h2 id="heroTitle" class="text-[1.75rem] leading-9 font-normal text-m3-on-surface mb-2">2026 Reporting Period</h2>
+                        <p class="text-sm text-m3-on-surface-variant max-w-2xl leading-relaxed"><span id="heroStats">District offertory reporting for the local church — tithes, combined and special offerings captured monthly and exported to SunPlus and Management formats.</span></p>
+                        <div class="flex flex-wrap items-center gap-2 mt-5">
+                            <button id="heroEntryBtn" class="btn-gold px-6 py-2.5 flex items-center gap-2"><i data-lucide="pen-line" class="w-4 h-4"></i>Continue entry</button>
+                            <button id="heroExportBtn" class="btn-secondary px-6 py-2.5 flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i>Export</button>
                         </div>
                     </div>
                 </div>
 
-                <div id="overviewKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8"></div>
+                <div id="overviewKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6"></div>
 
                 <div class="grid lg:grid-cols-3 gap-6">
-                    <div class="panel rounded-sm lg:col-span-2">
+                    <div class="panel rounded-xl lg:col-span-2">
                         <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i></span>
+                                <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i></span>
                                 <h3 class="text-sm font-semibold dark:text-paper">District Progress</h3>
                             </div>
-                            <button data-goto-tab="tab-progress" class="text-[0.625rem] font-semibold uppercase tracking-wider text-gold-600 hover:text-gold-500">View all</button>
+                            <button data-goto-tab="tab-progress" class="text-xs font-semibold text-m3-primary hover:underline">View all</button>
                         </div>
                         <div id="overviewDistrictBars" class="p-6 space-y-5"></div>
                     </div>
-                    <div class="panel rounded-sm">
+                    <div class="panel rounded-xl">
                         <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-2.5">
-                            <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="activity" class="w-3.5 h-3.5"></i></span>
+                            <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="activity" class="w-3.5 h-3.5"></i></span>
                             <h3 class="text-sm font-semibold dark:text-paper">Recent Activity</h3>
                         </div>
                         <div id="overviewActivity" class="divide-y divide-ink-100 dark:divide-ink-800"></div>
@@ -274,64 +280,64 @@
 
             <!-- ===== TAB: Data Entry ===== -->
             <section id="tab-entry" class="tab-content hidden">
-                <div id="unverifiedBanner" class="mb-6 p-4 bg-gold-50 dark:bg-gold-900/20 border border-gold-200 dark:border-gold-800 rounded-sm items-center gap-3" style="display:none">
+                <div id="unverifiedBanner" class="mb-6 p-4 bg-gold-50 dark:bg-gold-900/20 border border-gold-200 dark:border-gold-800 rounded-xl items-center gap-3" style="display:none">
                     <i data-lucide="alert-triangle" class="w-5 h-5 text-gold-600 dark:text-gold-400 flex-shrink-0"></i>
                     <p class="text-sm text-gold-800 dark:text-gold-400 flex-1">Your email address is not yet verified. Some features may be limited until you confirm it.</p>
-                    <button id="resendVerifyBtn" class="px-3.5 py-1.5 bg-gold-200 hover:bg-gold-300 text-gold-900 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider transition-colors flex-shrink-0">Resend</button>
+                    <button id="resendVerifyBtn" class="px-3.5 py-1.5 bg-gold-200 hover:bg-gold-300 text-gold-900 rounded-xl text-xs font-semibold transition-colors flex-shrink-0">Resend</button>
                 </div>
 
                 <div class="grid lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-2 space-y-6">
                         <!-- Panel 01: Period & Location -->
-                        <div class="panel rounded-sm">
+                        <div class="panel rounded-xl">
                             <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
                                 <div class="flex items-center gap-3">
-                                    <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center text-[0.625rem] font-bold">01</span>
+                                    <span class="m3-icon-chip flex items-center justify-center flex-shrink-0 text-xs font-bold">01</span>
                                     <h3 class="text-sm font-semibold dark:text-paper">Reporting Period &amp; Location</h3>
                                 </div>
-                                <p class="text-[0.625rem] text-ink-500 uppercase tracking-wider">Select before entering figures</p>
+                                <p class="text-xs text-ink-500">Select before entering figures</p>
                             </div>
                             <div class="p-6 grid grid-cols-2 gap-4">
                                 <div class="col-span-2">
-                                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">District</label>
-                                    <select id="districtSelect" class="input-field w-full px-4 py-2.5 rounded-sm text-sm dark:text-paper"></select>
+                                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">District</label>
+                                    <select id="districtSelect" class="input-field w-full px-4 py-2.5 rounded-xl text-sm dark:text-paper"></select>
                                     <p id="scopeNote" class="note mt-2"></p>
                                 </div>
                                 <div>
-                                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Church</label>
-                                    <select id="churchSelect" class="input-field w-full px-4 py-2.5 rounded-sm text-sm dark:text-paper"></select>
+                                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Church</label>
+                                    <select id="churchSelect" class="input-field w-full px-4 py-2.5 rounded-xl text-sm dark:text-paper"></select>
                                 </div>
                                 <div>
-                                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Month</label>
-                                    <select id="monthSelect" class="input-field w-full px-4 py-2.5 rounded-sm text-sm dark:text-paper"></select>
+                                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Month</label>
+                                    <select id="monthSelect" class="input-field w-full px-4 py-2.5 rounded-xl text-sm dark:text-paper"></select>
                                 </div>
                                 <div>
-                                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Year</label>
+                                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Year</label>
                                     <div class="flex gap-2">
-                                        <select id="yearSelect" class="input-field flex-1 px-4 py-2.5 rounded-sm text-sm mono dark:text-paper"></select>
-                                        <button id="addNextYearEntryBtn" class="btn-secondary px-3 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider whitespace-nowrap">+ Next</button>
+                                        <select id="yearSelect" class="input-field flex-1 px-4 py-2.5 rounded-xl text-sm mono dark:text-paper"></select>
+                                        <button id="addNextYearEntryBtn" class="btn-secondary px-3 rounded-xl text-xs font-semibold whitespace-nowrap">+ Next</button>
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Serial No.</label>
-                                    <input id="serialSelect" type="text" autocomplete="off" placeholder="Type serial no." class="input-field w-full px-4 py-2.5 rounded-sm text-sm mono dark:text-paper">
+                                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Serial No.</label>
+                                    <input id="serialSelect" type="text" autocomplete="off" placeholder="Type serial no." class="input-field w-full px-4 py-2.5 rounded-xl text-sm mono dark:text-paper">
                                 </div>
                             </div>
                             <div class="px-6 py-3 border-t border-ink-100 dark:border-ink-800 bg-ink-50 dark:bg-ink-900/50 flex items-center justify-between">
-                                <button id="clearFormBtn" class="flex items-center gap-1.5 text-[0.6875rem] text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-paper uppercase tracking-wider font-medium transition-colors"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>Clear form</button>
-                                <button id="catchUpBtn" class="flex items-center gap-1.5 text-[0.6875rem] text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-paper uppercase tracking-wider font-medium transition-colors"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Catch up a past month</button>
+                                <button id="clearFormBtn" class="flex items-center gap-1.5 text-xs text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-paper font-medium transition-colors"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>Clear form</button>
+                                <button id="catchUpBtn" class="flex items-center gap-1.5 text-xs text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-paper font-medium transition-colors"><i data-lucide="clock" class="w-3.5 h-3.5"></i>Catch up a past month</button>
                             </div>
                         </div>
 
                         <!-- Panel 02: Offering Amounts -->
-                        <div class="panel rounded-sm">
+                        <div class="panel rounded-xl">
                             <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
                                 <div class="flex items-center gap-3">
-                                    <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center text-[0.625rem] font-bold">02</span>
+                                    <span class="m3-icon-chip flex items-center justify-center flex-shrink-0 text-xs font-bold">02</span>
                                     <h3 class="text-sm font-semibold dark:text-paper">Offering Amounts (UGX)</h3>
                                 </div>
                                 <div id="entryTotalBox" class="text-right">
-                                    <p class="text-[0.5625rem] uppercase tracking-wider text-ink-500">Total entered</p>
+                                    <p class="text-xs text-ink-500">Total entered</p>
                                     <p id="entryTotalValue" class="stat-num text-sm font-semibold text-ink-900 dark:text-gold-400">0 UGX</p>
                                 </div>
                             </div>
@@ -342,25 +348,25 @@
                                 </div>
                                 <div class="flex items-center gap-3">
                                     <span id="savedBadge" class="pill pill-active"></span>
-                                    <button id="doneBtn" class="btn-primary px-5 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider flex items-center gap-2"><i data-lucide="save" class="w-4 h-4"></i>Save Entry</button>
+                                    <button id="doneBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2"><i data-lucide="save" class="w-4 h-4"></i>Save Entry</button>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="space-y-6">
-                        <div class="panel rounded-sm h-fit sticky top-24">
+                        <div class="panel rounded-xl h-fit sticky top-24">
                             <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
                                 <div class="flex items-center gap-2.5">
-                                    <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i></span>
+                                    <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i></span>
                                     <h3 class="text-sm font-semibold dark:text-paper">Progress</h3>
                                 </div>
-                                <button data-goto-tab="tab-progress" class="text-[0.625rem] font-semibold uppercase tracking-wider text-gold-600 hover:text-gold-500">Details</button>
+                                <button data-goto-tab="tab-progress" class="text-xs font-semibold text-m3-primary hover:underline">Details</button>
                             </div>
                             <div class="p-6">
                                 <div class="mb-2 flex items-center justify-between">
-                                    <span id="progressCaption" class="text-[0.625rem] uppercase tracking-wider text-ink-500">Completion</span>
-                                    <span id="progressLabel" class="stat-num text-[0.6875rem] text-ink-700 dark:text-ink-300">—</span>
+                                    <span id="progressCaption" class="text-xs text-ink-500">Completion</span>
+                                    <span id="progressLabel" class="stat-num text-xs text-ink-700 dark:text-ink-300">—</span>
                                 </div>
                                 <div class="w-full h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden mb-6">
                                     <div id="progressFill" class="h-full bg-gold-500 rounded-full transition-all duration-700" style="width:0%"></div>
@@ -369,10 +375,10 @@
                                     <table class="w-full text-xs">
                                         <thead>
                                             <tr class="bg-ink-50 dark:bg-ink-900/50">
-                                                <th class="text-left px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">District</th>
-                                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">Ch.</th>
-                                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">Entered</th>
-                                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">%</th>
+                                                <th class="text-left px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">District</th>
+                                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">Ch.</th>
+                                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">Entered</th>
+                                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">%</th>
                                             </tr>
                                         </thead>
                                         <tbody id="districtProgressBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
@@ -388,23 +394,23 @@
             <section id="tab-progress" class="tab-content hidden">
                 <div class="mb-6 flex items-start justify-between gap-4 flex-wrap">
                     <div>
-                        <h2 class="serif text-[1.75rem] leading-tight font-bold tracking-tight text-ink-950 dark:text-paper">Monthly reporting position</h2>
-                        <p class="mono text-[0.6875rem] text-ink-500 dark:text-ink-400 mt-2">Completeness across every district and church you can access.</p>
+                        <h2 class="serif text-[1.75rem] leading-tight font-normal text-ink-950 dark:text-paper">Monthly reporting position</h2>
+                        <p class="mono text-xs text-ink-500 dark:text-ink-400 mt-2">Completeness across every district and church you can access.</p>
                     </div>
                     <div class="flex items-end gap-3">
                         <div>
                             <label class="exp-label" for="progYear">Year</label>
                             <select id="progYear" class="input-field mono px-4 py-2.5 rounded-lg text-[0.8125rem] min-w-[96px] dark:text-paper"></select>
                         </div>
-                        <button id="syncNowBtn" class="btn-secondary px-4 py-2.5 rounded-lg text-[0.6875rem] font-semibold tracking-wide flex items-center gap-2 mono"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh now</button>
+                        <button id="syncNowBtn" class="btn-secondary px-4 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-2 mono"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh now</button>
                     </div>
                 </div>
 
                 <!-- Month progress card -->
                 <div class="panel rounded-xl p-6 mb-6">
                     <div class="flex items-center justify-between mb-5">
-                        <p class="mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">Month progress</p>
-                        <p id="mpMonthLabel" class="mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">—</p>
+                        <p class="mono text-xs text-ink-500 dark:text-ink-400">Month progress</p>
+                        <p id="mpMonthLabel" class="mono text-xs text-ink-500 dark:text-ink-400">—</p>
                     </div>
                     <div class="flex items-center gap-6 flex-wrap">
                         <div class="relative w-[88px] h-[88px] flex-shrink-0">
@@ -418,7 +424,7 @@
                             <p class="mono text-2xl font-semibold text-ink-900 dark:text-paper"><span id="mpCount">0 of 0</span></p>
                             <p class="mono text-[0.75rem] text-ink-500 dark:text-ink-400 mt-1">churches reported</p>
                             <div class="w-full h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden mt-3"><div id="mpBar" class="h-full bg-gold-500 rounded-full transition-all duration-700" style="width:0%"></div></div>
-                            <p id="mpOutstanding" class="mono text-[0.625rem] text-gold-600 dark:text-gold-400 mt-2"></p>
+                            <p id="mpOutstanding" class="mono text-xs text-gold-600 dark:text-gold-400 mt-2"></p>
                         </div>
                     </div>
                 </div>
@@ -426,7 +432,7 @@
                 <!-- District breakdown card -->
                 <div class="panel rounded-xl overflow-hidden">
                     <div class="px-6 py-5 flex items-end justify-between gap-4 flex-wrap">
-                        <h3 id="dbTitle" class="serif text-[1.0625rem] font-bold text-ink-950 dark:text-paper">District breakdown</h3>
+                        <h3 id="dbTitle" class="serif text-[1.0625rem] font-semibold text-ink-950 dark:text-paper">District breakdown</h3>
                         <div>
                             <label class="exp-label" for="progMonth">Month</label>
                             <select id="progMonth" class="input-field mono px-4 py-2.5 rounded-lg text-[0.8125rem] min-w-[140px] dark:text-paper"></select>
@@ -436,9 +442,9 @@
                         <table class="w-full text-sm">
                             <thead>
                                 <tr class="border-y border-ink-100 dark:border-ink-800">
-                                    <th class="text-left px-6 py-3 mono text-[0.625rem] font-medium text-ink-500 dark:text-ink-400 uppercase tracking-[0.14em] w-[22%]">District</th>
-                                    <th class="text-left px-6 py-3 mono text-[0.625rem] font-medium text-ink-500 dark:text-ink-400 uppercase tracking-[0.14em]">Churches</th>
-                                    <th class="text-left px-6 py-3 mono text-[0.625rem] font-medium text-ink-500 dark:text-ink-400 uppercase tracking-[0.14em] w-[34%]">Reported</th>
+                                    <th class="text-left px-6 py-3 mono text-xs font-medium text-ink-500 dark:text-ink-400 w-[22%]">District</th>
+                                    <th class="text-left px-6 py-3 mono text-xs font-medium text-ink-500 dark:text-ink-400">Churches</th>
+                                    <th class="text-left px-6 py-3 mono text-xs font-medium text-ink-500 dark:text-ink-400 w-[34%]">Reported</th>
                                 </tr>
                             </thead>
                             <tbody id="progressBreakdownBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
@@ -451,7 +457,7 @@
             <section id="tab-export" class="tab-content hidden">
                 <div class="export-page max-w-[1000px]">
                     <div class="mb-7">
-                        <h2 class="serif text-[2rem] leading-tight font-bold tracking-tight text-ink-950 dark:text-paper">Export &amp; print</h2>
+                        <h2 class="serif text-[2rem] leading-tight font-normal text-ink-950 dark:text-paper">Export &amp; print</h2>
                         <p class="text-[0.8125rem] text-ink-600 dark:text-ink-400 mt-2">Download XLSX workbooks, or preview and print the same figures on paper.</p>
                     </div>
 
@@ -459,31 +465,31 @@
 
                         <!-- LEFT: Parameters + Accounting basis -->
                         <div class="space-y-5">
-                            <div class="panel rounded-sm">
+                            <div class="panel rounded-xl">
                                 <div class="px-5 py-4 border-b border-ink-100 dark:border-ink-800">
                                     <h3 class="serif text-[0.9375rem] font-semibold dark:text-paper">Parameters</h3>
                                 </div>
                                 <div class="p-5 grid grid-cols-2 gap-x-3 gap-y-4">
                                     <div>
                                         <label class="exp-label" for="rangeFrom">From month</label>
-                                        <select id="rangeFrom" class="input-field w-full px-3 py-2 rounded-sm text-[0.8125rem] dark:text-paper"></select>
+                                        <select id="rangeFrom" class="input-field w-full px-3 py-2 rounded-xl text-[0.8125rem] dark:text-paper"></select>
                                     </div>
                                     <div>
                                         <label class="exp-label" for="rangeTo">To month</label>
-                                        <select id="rangeTo" class="input-field w-full px-3 py-2 rounded-sm text-[0.8125rem] dark:text-paper"></select>
+                                        <select id="rangeTo" class="input-field w-full px-3 py-2 rounded-xl text-[0.8125rem] dark:text-paper"></select>
                                     </div>
                                     <div>
                                         <label class="exp-label" for="exportDistrict">District (single-district export)</label>
-                                        <select id="exportDistrict" class="input-field w-full px-3 py-2 rounded-sm text-[0.8125rem] dark:text-paper"></select>
+                                        <select id="exportDistrict" class="input-field w-full px-3 py-2 rounded-xl text-[0.8125rem] dark:text-paper"></select>
                                     </div>
                                     <div>
                                         <label class="exp-label" for="exportYear">Year</label>
-                                        <select id="exportYear" class="input-field w-full px-3 py-2 rounded-sm text-[0.8125rem] dark:text-paper"></select>
+                                        <select id="exportYear" class="input-field w-full px-3 py-2 rounded-xl text-[0.8125rem] dark:text-paper"></select>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="panel rounded-sm">
+                            <div class="panel rounded-xl">
                                 <div class="px-5 py-4 border-b border-ink-100 dark:border-ink-800">
                                     <h3 class="serif text-[0.9375rem] font-semibold dark:text-paper">Accounting basis</h3>
                                 </div>
@@ -492,24 +498,24 @@
                                         <input type="radio" name="exportBasis" value="management" class="sr-only" checked>
                                         <span class="basis-radio"></span>
                                         <span class="serif block text-[0.8125rem] font-semibold text-ink-950 dark:text-paper mb-1">Management</span>
-                                        <span class="block text-[0.6875rem] leading-snug text-ink-600 dark:text-ink-400 pr-6">Late catch-up figures are restated back into the month they belong to. Preferred for assembly reporting.</span>
+                                        <span class="block text-xs leading-snug text-ink-600 dark:text-ink-400 pr-6">Late catch-up figures are restated back into the month they belong to. Preferred for assembly reporting.</span>
                                     </label>
                                     <label class="basis-card" data-basis="sunplus">
                                         <input type="radio" name="exportBasis" value="sunplus" class="sr-only">
                                         <span class="basis-radio"></span>
                                         <span class="serif block text-[0.8125rem] font-semibold text-ink-950 dark:text-paper mb-1">SunPlus</span>
-                                        <span class="block text-[0.6875rem] leading-snug text-ink-600 dark:text-ink-400 pr-6">Late catch-up figures are attributed to the month they were actually reported in. Matches the bank feed.</span>
+                                        <span class="block text-xs leading-snug text-ink-600 dark:text-ink-400 pr-6">Late catch-up figures are attributed to the month they were actually reported in. Matches the bank feed.</span>
                                     </label>
-                                    <p class="serif italic text-[0.6875rem] leading-snug text-ink-500 dark:text-ink-400 pt-1">In a normal month, with nothing entered late, the two are identical.</p>
+                                    <p class="serif text-xs leading-snug text-ink-500 dark:text-ink-400 pt-1">In a normal month, with nothing entered late, the two are identical.</p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- RIGHT: Generate + Recent exports -->
-                        <div class="panel rounded-sm">
+                        <div class="panel rounded-xl">
                             <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
                                 <h3 class="serif text-[0.9375rem] font-semibold dark:text-paper">Generate</h3>
-                                <span class="mono text-[0.625rem] uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Basis: <span id="basisLabel">Management</span></span>
+                                <span class="mono text-xs text-ink-500 dark:text-ink-400">Basis: <span id="basisLabel">Management</span></span>
                             </div>
                             <div class="p-6">
                                 <div class="space-y-3">
@@ -517,7 +523,7 @@
                                         <i data-lucide="file" class="w-[18px] h-[18px] text-gold-600 dark:text-gold-400 flex-shrink-0"></i>
                                         <span class="min-w-0 flex-1 text-left">
                                             <span class="block text-[0.8125rem] font-medium text-ink-950 dark:text-paper">One district</span>
-                                            <span class="block mono text-[0.625rem] text-ink-500 dark:text-ink-400 mt-0.5">Select a district in Parameters · XLSX workbook</span>
+                                            <span class="block mono text-xs text-ink-500 dark:text-ink-400 mt-0.5">Select a district in Parameters · XLSX workbook</span>
                                         </span>
                                         <span class="gen-arrow">↓</span>
                                     </button>
@@ -525,7 +531,7 @@
                                         <i data-lucide="file-text" class="w-[18px] h-[18px] text-gold-600 dark:text-gold-400 flex-shrink-0"></i>
                                         <span class="min-w-0 flex-1 text-left">
                                             <span class="block text-[0.8125rem] font-medium text-ink-950 dark:text-paper">All districts</span>
-                                            <span class="block mono text-[0.625rem] text-ink-500 dark:text-ink-400 mt-0.5">Consolidated district ledger for the selected range</span>
+                                            <span class="block mono text-xs text-ink-500 dark:text-ink-400 mt-0.5">Consolidated district ledger for the selected range</span>
                                         </span>
                                         <span class="gen-arrow">↓</span>
                                     </button>
@@ -533,16 +539,16 @@
                                         <i data-lucide="trending-up" class="w-[18px] h-[18px] text-gold-600 dark:text-gold-400 flex-shrink-0"></i>
                                         <span class="min-w-0 flex-1 text-left">
                                             <span class="block text-[0.8125rem] font-medium text-ink-950 dark:text-paper">Cumulative</span>
-                                            <span class="block mono text-[0.625rem] text-ink-500 dark:text-ink-400 mt-0.5">Month-by-month totals with running YTD position</span>
+                                            <span class="block mono text-xs text-ink-500 dark:text-ink-400 mt-0.5">Month-by-month totals with running YTD position</span>
                                         </span>
                                         <span class="gen-arrow">↓</span>
                                     </button>
-                                    <p class="flex items-center gap-2.5 mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400 pt-2"><span class="inline-block w-5 h-px bg-ink-400"></span>On paper</p>
+                                    <p class="flex items-center gap-2.5 mono text-xs text-ink-500 dark:text-ink-400 pt-2"><span class="inline-block w-5 h-px bg-ink-400"></span>On paper</p>
                                     <button id="printOpenBtn" class="gen-row group">
                                         <i data-lucide="printer" class="w-[18px] h-[18px] text-gold-600 dark:text-gold-400 flex-shrink-0"></i>
                                         <span class="min-w-0 flex-1 text-left">
                                             <span class="block text-[0.8125rem] font-medium text-ink-950 dark:text-paper">Print</span>
-                                            <span class="block mono text-[0.625rem] text-ink-500 dark:text-ink-400 mt-0.5">Preview, choose paper and print or save as PDF</span>
+                                            <span class="block mono text-xs text-ink-500 dark:text-ink-400 mt-0.5">Preview, choose paper and print or save as PDF</span>
                                         </span>
                                         <span class="gen-arrow">→</span>
                                     </button>
@@ -550,7 +556,7 @@
                                 <p id="exportStatus" class="status-line mt-3"></p>
 
                                 <div class="mt-5">
-                                    <p class="flex items-center gap-2.5 mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400 mb-2"><span class="inline-block w-5 h-px bg-ink-400"></span>Recent exports</p>
+                                    <p class="flex items-center gap-2.5 mono text-xs text-ink-500 dark:text-ink-400 mb-2"><span class="inline-block w-5 h-px bg-ink-400"></span>Recent exports</p>
                                     <div id="recentExportsList"></div>
                                 </div>
                             </div>
@@ -563,7 +569,7 @@
             <section id="tab-admin" class="tab-content hidden">
                 <div class="mb-8 flex items-end justify-between gap-4 flex-wrap">
                     <div>
-                        <p class="text-[0.625rem] font-semibold text-gold-600 dark:text-gold-400 uppercase tracking-[0.2em] mb-2">Administration</p>
+                        <p class="text-xs font-semibold text-gold-600 dark:text-gold-400 mb-2">Administration</p>
                         <h2 class="text-2xl font-semibold dark:text-paper">Manage the reporting system</h2>
                     </div>
                 </div>
@@ -578,26 +584,26 @@
 
                 <!-- Subtab: Users -->
                 <div id="subtab-users" class="admin-subtab">
-                    <div class="panel rounded-sm overflow-x-auto">
+                    <div class="panel rounded-xl overflow-x-auto">
                         <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between gap-3 flex-wrap">
                             <div>
                                 <h3 id="usersHeading" class="text-sm font-semibold dark:text-paper">User Management</h3>
-                                <p class="text-[0.6875rem] text-ink-500 dark:text-ink-400 mt-0.5">Approve registrations, assign districts and manage account status. <span id="usersStatus" class="status-line inline-block ml-1"></span></p>
+                                <p class="text-xs text-ink-500 dark:text-ink-400 mt-0.5">Approve registrations, assign districts and manage account status. <span id="usersStatus" class="status-line inline-block ml-1"></span></p>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button id="refreshUsersBtn" class="btn-secondary px-3.5 py-2 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh</button>
+                                <button id="refreshUsersBtn" class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh</button>
                             </div>
                         </div>
                         <table class="w-full text-sm">
                             <thead>
                                 <tr class="bg-ink-50 dark:bg-ink-900/50 border-b border-ink-200 dark:border-ink-800">
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">User</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider hidden lg:table-cell">Email</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Role</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider hidden md:table-cell">Districts</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Status</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider hidden xl:table-cell">Last Login</th>
-                                    <th class="text-right px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Actions</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">User</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400 hidden lg:table-cell">Email</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Role</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400 hidden md:table-cell">Districts</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Status</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400 hidden xl:table-cell">Last Login</th>
+                                    <th class="text-right px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="usersBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
@@ -607,21 +613,21 @@
 
                 <!-- Subtab: Activity Log (financial edits) -->
                 <div id="subtab-editlog" class="admin-subtab hidden">
-                    <div class="panel rounded-sm overflow-x-auto">
+                    <div class="panel rounded-xl overflow-x-auto">
                         <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between gap-3 flex-wrap">
                             <div>
                                 <h3 class="text-sm font-semibold dark:text-paper">Financial Activity Log</h3>
-                                <p class="text-[0.6875rem] text-ink-500 dark:text-ink-400 mt-0.5">Every figure save, catch-up and edit recorded with user, entry and device.</p>
+                                <p class="text-xs text-ink-500 dark:text-ink-400 mt-0.5">Every figure save, catch-up and edit recorded with user, entry and device.</p>
                             </div>
-                            <button id="refreshAuditBtn" class="btn-secondary px-3.5 py-2 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh</button>
+                            <button id="refreshAuditBtn" class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh</button>
                         </div>
                         <table class="w-full text-sm">
                             <thead>
                                 <tr class="bg-ink-50 dark:bg-ink-900/50 border-b border-ink-200 dark:border-ink-800">
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Timestamp</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">User</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Entry</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Device</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Timestamp</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">User</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Entry</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Device</th>
                                 </tr>
                             </thead>
                             <tbody id="auditBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
@@ -631,23 +637,23 @@
 
                 <!-- Subtab: Audit Trail (system audit log) -->
                 <div id="subtab-audit" class="admin-subtab hidden">
-                    <div class="panel rounded-sm overflow-x-auto">
+                    <div class="panel rounded-xl overflow-x-auto">
                         <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between gap-3 flex-wrap">
                             <div>
                                 <h3 class="text-sm font-semibold dark:text-paper">System Audit Trail</h3>
-                                <p class="text-[0.6875rem] text-ink-500 dark:text-ink-400 mt-0.5">Administrative actions — approvals, status changes, district assignments and grants.</p>
+                                <p class="text-xs text-ink-500 dark:text-ink-400 mt-0.5">Administrative actions — approvals, status changes, district assignments and grants.</p>
                             </div>
-                            <button id="refreshAuditLogBtn" class="btn-secondary px-3.5 py-2 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh</button>
+                            <button id="refreshAuditLogBtn" class="btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh</button>
                         </div>
                         <table class="w-full text-sm">
                             <thead>
                                 <tr class="bg-ink-50 dark:bg-ink-900/50 border-b border-ink-200 dark:border-ink-800">
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Timestamp</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Actor</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Role</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Action</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Target</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Details</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Timestamp</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Actor</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Role</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Action</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Target</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Details</th>
                                 </tr>
                             </thead>
                             <tbody id="auditLogBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
@@ -657,44 +663,44 @@
 
                 <!-- Subtab: Support Access -->
                 <div id="subtab-support" class="admin-subtab hidden">
-                    <div class="panel rounded-sm mb-6">
+                    <div class="panel rounded-xl mb-6">
                         <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
-                            <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="wrench" class="w-3.5 h-3.5"></i></span>
+                            <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="wrench" class="w-3.5 h-3.5"></i></span>
                             <h3 class="text-sm font-semibold dark:text-paper">Grant Temporary Support Access</h3>
                         </div>
                         <div class="p-6 grid grid-cols-2 lg:grid-cols-4 gap-4 items-end">
                             <div class="col-span-2">
-                                <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Account Email</label>
-                                <input id="supportEmail" type="email" placeholder="support@organization.org" class="input-field w-full px-4 py-2.5 rounded-sm text-sm">
+                                <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Account Email</label>
+                                <input id="supportEmail" type="email" placeholder="support@organization.org" class="input-field w-full px-4 py-2.5 rounded-xl text-sm">
                             </div>
                             <div>
-                                <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Duration (hours)</label>
-                                <input id="supportHours" type="number" value="4" min="1" max="48" class="input-field w-full px-4 py-2.5 rounded-sm text-sm mono">
+                                <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Duration (hours)</label>
+                                <input id="supportHours" type="number" value="4" min="1" max="48" class="input-field w-full px-4 py-2.5 rounded-xl text-sm mono">
                             </div>
                             <div>
-                                <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Status</label>
+                                <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Status</label>
                                 <p id="supportStatus" class="status-line py-2.5"></p>
                             </div>
                             <div class="col-span-2 lg:col-span-3">
-                                <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Reason</label>
-                                <input id="supportReason" type="text" placeholder="e.g. assisted data correction call" class="input-field w-full px-4 py-2.5 rounded-sm text-sm">
+                                <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Reason</label>
+                                <input id="supportReason" type="text" placeholder="e.g. assisted data correction call" class="input-field w-full px-4 py-2.5 rounded-xl text-sm">
                             </div>
-                            <button id="grantSupportBtn" class="btn-primary px-5 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider">Grant Access</button>
+                            <button id="grantSupportBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Grant Access</button>
                         </div>
                     </div>
-                    <div class="panel rounded-sm overflow-x-auto">
+                    <div class="panel rounded-xl overflow-x-auto">
                         <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800">
                             <h3 class="text-sm font-semibold dark:text-paper">Active &amp; Past Grants</h3>
                         </div>
                         <table class="w-full text-sm">
                             <thead>
                                 <tr class="bg-ink-50 dark:bg-ink-900/50 border-b border-ink-200 dark:border-ink-800">
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Account</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Reason</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Granted</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Expires</th>
-                                    <th class="text-left px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Status</th>
-                                    <th class="text-right px-6 py-3 text-[0.625rem] font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider">Actions</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Account</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Reason</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Granted</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Expires</th>
+                                    <th class="text-left px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Status</th>
+                                    <th class="text-right px-6 py-3 text-xs font-semibold text-ink-600 dark:text-ink-400">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="supportBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
@@ -705,30 +711,30 @@
                 <!-- Subtab: System Overview (offerings + districts management) -->
                 <div id="subtab-settings" class="admin-subtab hidden">
                     <div class="grid lg:grid-cols-2 gap-6">
-                        <div class="panel rounded-sm">
+                        <div class="panel rounded-xl">
                             <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
-                                <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="coins" class="w-3.5 h-3.5"></i></span>
+                                <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="coins" class="w-3.5 h-3.5"></i></span>
                                 <h3 class="text-sm font-semibold dark:text-paper">Offering Types</h3>
                             </div>
                             <div class="p-6">
                                 <p id="offeringsNote" class="note mb-4 leading-relaxed"></p>
                                 <div class="flex gap-2 mb-4">
-                                    <input id="newOfferingLabel" type="text" placeholder="New offering label" class="input-field flex-1 px-4 py-2.5 rounded-sm text-sm">
-                                    <button id="addOfferingBtn" class="btn-primary px-4 py-2.5 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider">Add</button>
+                                    <input id="newOfferingLabel" type="text" placeholder="New offering label" class="input-field flex-1 px-4 py-2.5 rounded-xl text-sm">
+                                    <button id="addOfferingBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-semibold">Add</button>
                                 </div>
                                 <div id="offeringsList" class="space-y-2"></div>
                                 <p id="offeringsStatus" class="status-line mt-3"></p>
                             </div>
                         </div>
-                        <div class="panel rounded-sm">
+                        <div class="panel rounded-xl">
                             <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
-                                <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="map" class="w-3.5 h-3.5"></i></span>
+                                <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="map" class="w-3.5 h-3.5"></i></span>
                                 <h3 class="text-sm font-semibold dark:text-paper">Districts &amp; Churches</h3>
                             </div>
                             <div class="p-6">
                                 <div class="flex gap-2 mb-4">
-                                    <input id="newDistrictName" type="text" placeholder="New district name" class="input-field flex-1 px-4 py-2.5 rounded-sm text-sm">
-                                    <button id="addDistrictBtn" class="btn-primary px-4 py-2.5 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider">Add District</button>
+                                    <input id="newDistrictName" type="text" placeholder="New district name" class="input-field flex-1 px-4 py-2.5 rounded-xl text-sm">
+                                    <button id="addDistrictBtn" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-semibold">Add District</button>
                                 </div>
                                 <p id="dcStatus" class="status-line mb-3"></p>
                                 <div id="dcList"></div>
@@ -740,9 +746,9 @@
                 <!-- Subtab: My Profile -->
                 <div id="tab-profile" class="admin-subtab hidden">
                     <div class="grid lg:grid-cols-2 gap-6 items-start">
-                        <div class="panel rounded-sm">
+                        <div class="panel rounded-xl">
                             <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
-                                <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="user-cog" class="w-3.5 h-3.5"></i></span>
+                                <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="user-cog" class="w-3.5 h-3.5"></i></span>
                                 <h3 class="text-sm font-semibold dark:text-paper">My Profile</h3>
                             </div>
                             <div class="p-6 space-y-4">
@@ -750,46 +756,46 @@
                                     <div id="profileAvatarPreview" class="flex-shrink-0" title="Change photo"></div>
                                     <div>
                                         <div class="flex items-center gap-2 flex-wrap">
-                                            <button id="avatarUploadBtn" class="btn-secondary px-4 py-2 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5"></i>Upload photo</button>
-                                            <button id="avatarRemoveBtn" class="btn-ghost px-3 py-2 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider">Remove</button>
+                                            <button id="avatarUploadBtn" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5"></i>Upload photo</button>
+                                            <button id="avatarRemoveBtn" class="btn-ghost px-3 py-2 rounded-xl text-xs font-semibold">Remove</button>
                                         </div>
                                         <p id="avatarStatusLine" class="status-line mt-2"></p>
                                         <input id="avatarFileInput" type="file" accept="image/*" class="hidden">
                                     </div>
                                 </div>
 <div>
-                                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Full Name</label>
-                                    <input id="profileName" type="text" class="input-field w-full px-4 py-2.5 rounded-sm text-sm">
+                                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Full Name</label>
+                                    <input id="profileName" type="text" class="input-field w-full px-4 py-2.5 rounded-xl text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Phone</label>
-                                    <input id="profilePhone" type="tel" class="input-field w-full px-4 py-2.5 rounded-sm text-sm">
+                                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Phone</label>
+                                    <input id="profilePhone" type="tel" class="input-field w-full px-4 py-2.5 rounded-xl text-sm">
                                 </div>
                                 <div class="grid grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Role</label>
-                                        <input id="profileRole" type="text" disabled class="input-field w-full px-4 py-2.5 rounded-sm text-sm opacity-60">
+                                        <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Role</label>
+                                        <input id="profileRole" type="text" disabled class="input-field w-full px-4 py-2.5 rounded-xl text-sm opacity-60">
                                     </div>
                                     <div>
-                                        <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Account Status</label>
-                                        <input id="profileStatus" type="text" disabled class="input-field w-full px-4 py-2.5 rounded-sm text-sm opacity-60">
+                                        <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Account Status</label>
+                                        <input id="profileStatus" type="text" disabled class="input-field w-full px-4 py-2.5 rounded-xl text-sm opacity-60">
                                     </div>
                                 </div>
                                 <div>
-                                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">District Access</label>
+                                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">District Access</label>
                                     <div id="profileDistrictChips" class="flex flex-wrap gap-2"></div>
                                 </div>
                                 <div class="pt-2 flex items-center gap-3">
-                                    <button id="saveProfileBtn" class="btn-primary px-5 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider">Save Changes</button>
+                                    <button id="saveProfileBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Save Changes</button>
                                     <p id="profileStatusLine" class="status-line"></p>
                                 </div>
                             </div>
                         </div>
                         <div class="space-y-6">
-                            <div class="panel rounded-sm">
+                            <div class="panel rounded-xl">
                                 <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
                                     <div class="flex items-center gap-3">
-                                        <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="sun-moon" class="w-3.5 h-3.5"></i></span>
+                                        <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="sun-moon" class="w-3.5 h-3.5"></i></span>
                                         <h3 class="text-sm font-semibold dark:text-paper">Appearance</h3>
                                     </div>
                                     <button id="theme-toggle" class="js-theme-toggle relative h-6 w-11 flex items-center rounded-full" aria-label="Toggle dark mode">
@@ -797,14 +803,14 @@
                                     </button>
                                 </div>
                                 <div class="px-6 py-3">
-                                    <p class="text-[0.6875rem] text-ink-500 dark:text-ink-400">Switch between the paper and ink reading modes. Your choice is remembered on this device.</p>
+                                    <p class="text-xs text-ink-500 dark:text-ink-400">Switch between the paper and ink reading modes. Your choice is remembered on this device.</p>
                                 </div>
                                 <div class="px-6 pb-5 pt-4 border-t border-ink-100 dark:border-ink-800">
                                     <div class="flex items-center justify-between mb-3">
-                                        <label for="fontSizeSlider" class="text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 uppercase tracking-wider">Text Size</label>
+                                        <label for="fontSizeSlider" class="text-xs font-medium text-ink-700 dark:text-ink-300">Text Size</label>
                                         <div class="flex items-center gap-3">
-                                            <span id="fontSizeValue" class="font-mono text-[0.6875rem] text-ink-700 dark:text-ink-300">100%</span>
-                                            <button id="fontSizeReset" type="button" class="btn-ghost px-2 py-1 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider">Reset</button>
+                                            <span id="fontSizeValue" class="font-mono text-xs text-ink-700 dark:text-ink-300">100%</span>
+                                            <button id="fontSizeReset" type="button" class="btn-ghost px-2 py-1 rounded-xl text-xs font-semibold">Reset</button>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-3">
@@ -812,45 +818,45 @@
                                         <input id="fontSizeSlider" class="fs-range" type="range" min="100" max="120" step="5" value="100" aria-label="Text size" aria-valuetext="100 percent">
                                         <span class="text-xl text-ink-500 dark:text-ink-400 select-none leading-none" aria-hidden="true">A</span>
                                     </div>
-                                    <p class="text-[0.6875rem] text-ink-500 dark:text-ink-400 mt-3">Make text larger across the whole app. Applies instantly and is remembered on this device.</p>
+                                    <p class="text-xs text-ink-500 dark:text-ink-400 mt-3">Make text larger across the whole app. Applies instantly and is remembered on this device.</p>
                                 </div>
                             </div>
-                            <div class="panel rounded-sm">
+                            <div class="panel rounded-xl">
                                 <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
-                                    <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="lock-keyhole" class="w-3.5 h-3.5"></i></span>
+                                    <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="lock-keyhole" class="w-3.5 h-3.5"></i></span>
                                     <h3 class="text-sm font-semibold dark:text-paper">Change Password</h3>
                                 </div>
                                 <div class="p-6 space-y-4">
-                                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">New Password</label><input id="pwNew" type="password" class="input-field w-full px-4 py-2.5 rounded-sm text-sm"></div>
-                                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Confirm New Password</label><input id="pwConfirm" type="password" class="input-field w-full px-4 py-2.5 rounded-sm text-sm"></div>
+                                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">New Password</label><input id="pwNew" type="password" class="input-field w-full px-4 py-2.5 rounded-xl text-sm"></div>
+                                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Confirm New Password</label><input id="pwConfirm" type="password" class="input-field w-full px-4 py-2.5 rounded-xl text-sm"></div>
                                     <div class="flex items-center gap-3">
-                                        <button id="changePwBtn" class="btn-primary px-5 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider">Update Password</button>
+                                        <button id="changePwBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Update Password</button>
                                         <p id="pwStatusLine" class="status-line"></p>
                                     </div>
                                 </div>
                             </div>
-                            <div id="saEmailCard" class="panel rounded-sm" style="display:none">
+                            <div id="saEmailCard" class="panel rounded-xl" style="display:none">
                                 <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
-                                    <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="at-sign" class="w-3.5 h-3.5"></i></span>
+                                    <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="at-sign" class="w-3.5 h-3.5"></i></span>
                                     <h3 class="text-sm font-semibold dark:text-paper">Change Sys Admin Email</h3>
                                 </div>
                                 <div class="p-6 space-y-4">
-                                    <div><label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">New Email</label><input id="saNewEmail" type="email" class="input-field w-full px-4 py-2.5 rounded-sm text-sm"></div>
+                                    <div><label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">New Email</label><input id="saNewEmail" type="email" class="input-field w-full px-4 py-2.5 rounded-xl text-sm"></div>
                                     <div class="flex items-center gap-3">
-                                        <button id="saChangeEmailBtn" class="btn-primary px-5 py-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider">Send Confirmation</button>
+                                        <button id="saChangeEmailBtn" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Send Confirmation</button>
                                         <p id="saEmailStatusLine" class="status-line"></p>
                                     </div>
                                 </div>
                             </div>
-                            <div class="panel rounded-sm">
+                            <div class="panel rounded-xl">
                                 <div class="px-6 py-4 border-b border-ink-100 dark:border-ink-800 flex items-center gap-3">
-                                    <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i></span>
+                                    <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i></span>
                                     <h3 class="text-sm font-semibold dark:text-paper">Your District Progress</h3>
                                 </div>
                                 <div class="p-6">
                                     <div class="mb-2 flex items-center justify-between">
-                                        <span class="text-[0.625rem] uppercase tracking-wider text-ink-500">Completion</span>
-                                        <span id="myProgressLabel" class="stat-num text-[0.6875rem] text-ink-700 dark:text-ink-300">—</span>
+                                        <span class="text-xs text-ink-500">Completion</span>
+                                        <span id="myProgressLabel" class="stat-num text-xs text-ink-700 dark:text-ink-300">—</span>
                                     </div>
                                     <div class="w-full h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden mb-5">
                                         <div id="myProgressFill" class="h-full bg-emerald-600 rounded-full transition-all duration-700" style="width:0%"></div>
@@ -859,10 +865,10 @@
                                         <table class="w-full text-xs">
                                             <thead>
                                                 <tr class="bg-ink-50 dark:bg-ink-900/50">
-                                                    <th class="text-left px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">District</th>
-                                                    <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">Churches</th>
-                                                    <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">Entered</th>
-                                                    <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">%</th>
+                                                    <th class="text-left px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">District</th>
+                                                    <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">Churches</th>
+                                                    <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">Entered</th>
+                                                    <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">%</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="myProgressBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
@@ -888,7 +894,7 @@
     <!-- District Assignment Modal -->
     <div id="districtModal" class="fixed inset-0 z-50 starsys-modal">
         <div id="districtModalBackdrop" class="modal-overlay absolute inset-0 bg-ink-950/60 backdrop-blur-sm"></div>
-        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-paper dark:bg-ink-900 rounded-sm shadow-2xl border border-ink-200 dark:border-ink-800 mx-4">
+        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg rounded-[28px] shadow-2xl mx-4">
             <div class="flex items-center justify-between px-6 py-4 border-b border-ink-200 dark:border-ink-800">
                 <h3 id="districtModalTitle" class="text-sm font-semibold dark:text-paper">Assign Districts</h3>
                 <button id="districtModalCancelTop" class="p-1 text-ink-400 hover:text-ink-900 dark:hover:text-paper transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -899,8 +905,8 @@
                 <p id="districtModalStatus" class="status-line mt-3"></p>
             </div>
             <div class="flex justify-end gap-2 px-6 py-4 border-t border-ink-200 dark:border-ink-800">
-                <button id="districtModalCancel" class="btn-secondary px-4 py-2 rounded-sm text-xs font-medium">Cancel</button>
-                <button id="districtModalSave" class="btn-primary px-4 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider">Save Access</button>
+                <button id="districtModalCancel" class="btn-secondary px-4 py-2 rounded-xl text-xs font-medium">Cancel</button>
+                <button id="districtModalSave" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">Save Access</button>
             </div>
         </div>
     </div>
@@ -908,10 +914,10 @@
     <!-- Catch-up Modal -->
     <div id="catchUpModal" class="fixed inset-0 z-50 starsys-modal">
         <div id="catchUpBackdrop" class="modal-overlay absolute inset-0 bg-ink-950/60 backdrop-blur-sm"></div>
-        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl bg-paper dark:bg-ink-900 rounded-sm shadow-2xl border border-ink-200 dark:border-ink-800 mx-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-ink-200 dark:border-ink-800 sticky top-0 bg-paper dark:bg-ink-900 z-10">
+        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl rounded-[28px] shadow-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-ink-200 dark:border-ink-800 sticky top-0 bg-m3-surface-container-high z-10">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="clock" class="w-3.5 h-3.5"></i></span>
+                    <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="clock" class="w-3.5 h-3.5"></i></span>
                     <h3 class="text-sm font-semibold dark:text-paper">Catch Up a Past Month</h3>
                 </div>
                 <button id="catchUpCloseBtn" class="p-1 text-ink-400 hover:text-ink-900 dark:hover:text-paper transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -924,18 +930,18 @@
                 <h4 id="catchUpFormTitle" class="text-sm font-semibold dark:text-paper mb-1"></h4>
                 <p id="catchUpFormSub" class="text-xs text-ink-500 dark:text-ink-400 mb-4 leading-relaxed"></p>
                 <div class="mb-4">
-                    <label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">Serial No.</label>
-                    <input id="catchUpSerial" type="text" class="input-field w-full px-4 py-2.5 rounded-sm text-sm mono">
+                    <label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">Serial No.</label>
+                    <input id="catchUpSerial" type="text" class="input-field w-full px-4 py-2.5 rounded-xl text-sm mono">
                 </div>
                 <div id="catchUpAmountsGrid" class="grid grid-cols-2 gap-4 mb-4"></div>
-                <div class="px-4 py-3 bg-ink-50 dark:bg-ink-900/50 border border-ink-200 dark:border-ink-800 rounded-sm flex items-center justify-between mb-3">
-                    <span class="text-[0.625rem] uppercase tracking-wider text-ink-500">Total</span>
+                <div class="px-4 py-3 bg-ink-50 dark:bg-ink-900/50 border border-ink-200 dark:border-ink-800 rounded-xl flex items-center justify-between mb-3">
+                    <span class="text-xs text-ink-500">Total</span>
                     <span id="catchUpTotalValue" class="stat-num text-sm font-semibold text-ink-900 dark:text-gold-400">0 UGX</span>
                 </div>
                 <p id="catchUpFormStatus" class="status-line mb-3"></p>
                 <div class="flex justify-between gap-2">
-                    <button id="catchUpBackBtn" class="btn-ghost px-4 py-2 rounded-sm text-xs font-medium flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>Back to list</button>
-                    <button id="catchUpSaveBtn" class="btn-primary px-5 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider">Save Catch-up</button>
+                    <button id="catchUpBackBtn" class="btn-ghost px-4 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>Back to list</button>
+                    <button id="catchUpSaveBtn" class="btn-primary px-5 py-2 rounded-xl text-xs font-semibold">Save Catch-up</button>
                 </div>
             </div>
         </div>
@@ -944,7 +950,7 @@
     <!-- User Profile Modal -->
     <div id="userProfileOverlay" class="fixed inset-0 z-50 starsys-modal">
         <div id="userProfileBackdrop" class="modal-overlay absolute inset-0 bg-ink-950/60 backdrop-blur-sm"></div>
-        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-paper dark:bg-ink-900 rounded-sm shadow-2xl border border-ink-200 dark:border-ink-800 mx-4 max-h-[90vh] overflow-y-auto">
+        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg rounded-[28px] shadow-2xl mx-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between px-6 py-4 border-b border-ink-200 dark:border-ink-800">
                 <h3 class="text-sm font-semibold dark:text-paper">User Profile</h3>
                 <button id="upCloseBtn" class="p-1 text-ink-400 hover:text-ink-900 dark:hover:text-paper transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -955,22 +961,22 @@
                     <div class="min-w-0">
                         <p id="upName" class="text-base font-semibold dark:text-paper truncate">—</p>
                         <p id="upEmail" class="text-xs text-ink-500 dark:text-ink-400 mono truncate">—</p>
-                        <p class="flex items-center gap-1.5 mt-1"><span id="upPresenceDot" class="presence-dot"></span><span id="upPresenceLabel" class="text-[0.625rem] uppercase tracking-wider text-ink-500">Offline</span></p>
+                        <p class="flex items-center gap-1.5 mt-1"><span id="upPresenceDot" class="presence-dot"></span><span id="upPresenceLabel" class="text-xs text-ink-500">Offline</span></p>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mb-6">
-                    <div><p class="text-[0.625rem] uppercase tracking-wider text-ink-500 mb-1">Role</p><p id="upRole" class="text-sm font-medium dark:text-paper">—</p></div>
-                    <div><p class="text-[0.625rem] uppercase tracking-wider text-ink-500 mb-1">Status</p><p id="upStatus" class="text-sm font-medium dark:text-paper">—</p></div>
-                    <div><p class="text-[0.625rem] uppercase tracking-wider text-ink-500 mb-1">Phone</p><p id="upPhone" class="text-sm font-medium dark:text-paper mono">—</p></div>
-                    <div><p class="text-[0.625rem] uppercase tracking-wider text-ink-500 mb-1">Last Login</p><p id="upLastLogin" class="text-sm font-medium dark:text-paper">—</p></div>
-                    <div class="col-span-2"><p class="text-[0.625rem] uppercase tracking-wider text-ink-500 mb-1">District Access</p><p id="upDistricts" class="text-sm font-medium dark:text-paper leading-relaxed">—</p></div>
+                    <div><p class="text-xs text-ink-500 mb-1">Role</p><p id="upRole" class="text-sm font-medium dark:text-paper">—</p></div>
+                    <div><p class="text-xs text-ink-500 mb-1">Status</p><p id="upStatus" class="text-sm font-medium dark:text-paper">—</p></div>
+                    <div><p class="text-xs text-ink-500 mb-1">Phone</p><p id="upPhone" class="text-sm font-medium dark:text-paper mono">—</p></div>
+                    <div><p class="text-xs text-ink-500 mb-1">Last Login</p><p id="upLastLogin" class="text-sm font-medium dark:text-paper">—</p></div>
+                    <div class="col-span-2"><p class="text-xs text-ink-500 mb-1">District Access</p><p id="upDistricts" class="text-sm font-medium dark:text-paper leading-relaxed">—</p></div>
                 </div>
                 <div class="mb-2 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
-                        <p class="text-[0.625rem] uppercase tracking-wider text-ink-500">Progress Entered in</p>
-                        <select id="upMonthSelect" class="input-field px-2 py-1 rounded-sm text-[0.6875rem]"></select>
+                        <p class="text-xs text-ink-500">Progress Entered in</p>
+                        <select id="upMonthSelect" class="input-field px-2 py-1 rounded-xl text-xs"></select>
                     </div>
-                    <span id="upMonthLabel" class="stat-num text-[0.6875rem] text-ink-700 dark:text-ink-300">—</span>
+                    <span id="upMonthLabel" class="stat-num text-xs text-ink-700 dark:text-ink-300">—</span>
                 </div>
                 <div class="w-full h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden mb-4">
                     <div id="upMonthFill" class="h-full bg-gold-500 rounded-full transition-all duration-700" style="width:0%"></div>
@@ -979,18 +985,18 @@
                     <table class="w-full text-xs">
                         <thead>
                             <tr class="bg-ink-50 dark:bg-ink-900/50">
-                                <th class="text-left px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">District</th>
-                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">Churches</th>
-                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">Entered</th>
-                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">%</th>
+                                <th class="text-left px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">District</th>
+                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">Churches</th>
+                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">Entered</th>
+                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">%</th>
                             </tr>
                         </thead>
                         <tbody id="upMonthBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
                     </table>
                 </div>
                 <div class="mb-2 flex items-center justify-between">
-                    <p class="text-[0.625rem] uppercase tracking-wider text-ink-500">Progress Entered in <span id="upYearCaption">Year</span></p>
-                    <span id="upProgressLabel" class="stat-num text-[0.6875rem] text-ink-700 dark:text-ink-300">—</span>
+                    <p class="text-xs text-ink-500">Progress Entered in <span id="upYearCaption">Year</span></p>
+                    <span id="upProgressLabel" class="stat-num text-xs text-ink-700 dark:text-ink-300">—</span>
                 </div>
                 <div class="w-full h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden mb-4">
                     <div id="upProgressFill" class="h-full bg-emerald-600 rounded-full transition-all duration-700" style="width:0%"></div>
@@ -999,17 +1005,17 @@
                     <table class="w-full text-xs">
                         <thead>
                             <tr class="bg-ink-50 dark:bg-ink-900/50">
-                                <th class="text-left px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">District</th>
-                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">Churches</th>
-                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">Entered</th>
-                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[0.5625rem]">%</th>
+                                <th class="text-left px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">District</th>
+                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">Churches</th>
+                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">Entered</th>
+                                <th class="text-right px-3 py-2 font-semibold text-ink-600 dark:text-ink-400 text-xs">%</th>
                             </tr>
                         </thead>
                         <tbody id="upProgressBody" class="divide-y divide-ink-100 dark:divide-ink-800"></tbody>
                     </table>
                 </div>
                 <div class="pt-4 border-t border-ink-200 dark:border-ink-800 flex items-center justify-between gap-3 flex-wrap">
-                    <button id="upResetPwBtn" class="btn-secondary px-4 py-2 rounded-sm text-[0.625rem] font-semibold uppercase tracking-wider">Send Password Reset</button>
+                    <button id="upResetPwBtn" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">Send Password Reset</button>
                     <p id="upStatusLine" class="status-line"></p>
                 </div>
             </div>
@@ -1020,20 +1026,20 @@
     <!-- App dialog (replaces the browser's alert / confirm / prompt) -->
     <div id="appDialogOverlay" class="fixed inset-0 z-[80]" style="display:none" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle">
         <div id="appDialogBackdrop" class="modal-overlay absolute inset-0 bg-ink-950/60 backdrop-blur-sm"></div>
-        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-paper dark:bg-ink-900 rounded-sm shadow-2xl border border-ink-200 dark:border-ink-800 mx-4">
+        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md rounded-[28px] shadow-2xl mx-4">
             <div class="flex items-center gap-3 px-6 py-4 border-b border-ink-200 dark:border-ink-800">
-                <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i id="appDialogIcon" data-lucide="alert-circle" class="w-3.5 h-3.5"></i></span>
+                <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i id="appDialogIcon" data-lucide="alert-circle" class="w-3.5 h-3.5"></i></span>
                 <h3 id="appDialogTitle" class="text-sm font-semibold dark:text-paper">Confirm</h3>
             </div>
             <div class="p-6">
                 <p id="appDialogMessage" class="text-sm text-ink-700 dark:text-ink-300 leading-relaxed" style="white-space:pre-line"></p>
                 <div id="appDialogInputWrap" class="mt-4" style="display:none">
-                    <input id="appDialogInput" type="text" class="input-field w-full px-4 py-2.5 rounded-sm text-sm dark:text-paper" autocomplete="off">
+                    <input id="appDialogInput" type="text" class="input-field w-full px-4 py-2.5 rounded-xl text-sm dark:text-paper" autocomplete="off">
                     <p id="appDialogError" class="status-line err mt-2"></p>
                 </div>
                 <div class="flex justify-end gap-2 pt-4 mt-4 border-t border-ink-200 dark:border-ink-800">
-                    <button id="appDialogCancel" type="button" class="btn-secondary px-4 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider">Cancel</button>
-                    <button id="appDialogOk" type="button" class="btn-primary px-4 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider">OK</button>
+                    <button id="appDialogCancel" type="button" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">Cancel</button>
+                    <button id="appDialogOk" type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">OK</button>
                 </div>
             </div>
         </div>
@@ -1041,9 +1047,9 @@
 
     <div id="confirmOverlay" class="fixed inset-0 z-[60]" style="display:none">
         <div class="modal-overlay absolute inset-0 bg-ink-950/60 backdrop-blur-sm"></div>
-        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-paper dark:bg-ink-900 rounded-sm shadow-2xl border border-ink-200 dark:border-ink-800 mx-4">
+        <div class="modal-content absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md rounded-[28px] shadow-2xl mx-4">
             <div class="flex items-center gap-3 px-6 py-4 border-b border-ink-200 dark:border-ink-800">
-                <span class="w-6 h-6 bg-ink-900 dark:bg-ink-800 text-gold-400 rounded-sm flex items-center justify-center"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i></span>
+                <span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i></span>
                 <h3 id="confirmTitle" class="text-sm font-semibold dark:text-paper">Confirm</h3>
             </div>
             <div class="p-6">

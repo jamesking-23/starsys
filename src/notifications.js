@@ -374,7 +374,7 @@ export function createNotifications(ctx) {
 
     panel = document.createElement('section');
     panel.id = 'notifPanel';
-    panel.className = 'notif-panel hidden panel rounded-sm shadow-2xl';
+    panel.className = 'notif-panel hidden panel rounded-xl shadow-2xl';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'Notifications');
     panel.tabIndex = -1;

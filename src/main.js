@@ -1,5 +1,9 @@
 
 import './styles.css';
+// Workbench (Material 3) UI fonts, bundled for offline use.
+import '@fontsource-variable/google-sans-flex/index.css';
+import '@fontsource-variable/material-symbols-rounded/fill.css';
+// Fonts below are used by the printed / exported report pages, which keep their paper look.
 import '@fontsource/dm-sans/latin-400.css';
 import '@fontsource/dm-sans/latin-500.css';
 import '@fontsource/dm-sans/latin-600.css';
@@ -145,7 +149,7 @@ function colorForName(name){
   return palette[hash % palette.length];
 }
 function avatarHTML(name, size, url){
-  const dim = size==='xl' ? 'w-24 h-24 text-2xl' : size==='lg' ? 'w-16 h-16 text-lg' : size==='md' ? 'w-9 h-9 text-[0.6875rem]' : 'w-8 h-8 text-[0.625rem]';
+  const dim = size==='xl' ? 'w-24 h-24 text-2xl' : size==='lg' ? 'w-16 h-16 text-lg' : size==='md' ? 'w-9 h-9 text-xs' : 'w-8 h-8 text-xs';
   const base = dim+' rounded-full overflow-hidden flex items-center justify-center font-bold flex-shrink-0';
   if(url) return '<span class="'+base+'"><img src="'+esc(url)+'" alt="" class="w-full h-full object-cover"></span>';
   return '<span class="'+base+'" style="background:'+colorForName(name)+';color:#f5ead3">'+esc(initialsFor(name))+'</span>';
@@ -558,6 +562,7 @@ function buildTabs(role){
   ADMIN_SUBTABS = (SUBTABS_BY_ROLE[role] || SUBTABS_BY_ROLE.audit_user).slice();
   document.querySelectorAll('#mainTabs .nav-link').forEach(l=> l.classList.toggle('hidden', !navs.includes(l.dataset.tab)));
   document.querySelectorAll('.admin-tab').forEach(b=> b.classList.toggle('hidden', !ADMIN_SUBTABS.includes(b.dataset.subtab)));
+  const _fab=document.getElementById('navNewEntryBtn'); if(_fab) _fab.classList.toggle('hidden', role==='audit_user' || !navs.includes('entry'));
   activateTab(role==='audit_user' ? 'tab-entry' : (navs.includes('overview') ? 'tab-overview' : 'tab-entry'));
 }
 function activateTab(id){
@@ -752,7 +757,7 @@ function buildAmountsGrid(){
   OFFERINGS.forEach(o=>{
     fieldBaseline[o.key] = null;
     const div = document.createElement('div');
-    div.innerHTML = '<label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">'+esc(o.label)+'</label><input type="text" inputmode="numeric" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono dark:text-paper" id="f_'+o.key+'" placeholder="0">';
+    div.innerHTML = '<label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">'+esc(o.label)+'</label><input type="text" inputmode="numeric" class="amt input-field w-full px-4 py-2.5 rounded-xl text-sm text-right mono dark:text-paper" id="f_'+o.key+'" placeholder="0">';
     amountsGrid.appendChild(div);
     const inp = div.querySelector('input.amt');
     inp.addEventListener('blur', async ()=>{
@@ -943,7 +948,7 @@ function appDialog(opts){
     okBtn.textContent = opts.confirmLabel || 'OK';
     cancelBtn.textContent = opts.cancelLabel || 'Cancel';
     cancelBtn.style.display = opts.hideCancel ? 'none' : '';
-    okBtn.className = (opts.danger ? 'btn-danger' : 'btn-primary')+' px-4 py-2 rounded-sm text-xs font-semibold uppercase tracking-wider';
+    okBtn.className = (opts.danger ? 'btn-danger' : 'btn-primary')+' px-4 py-2 rounded-xl text-xs font-semibold';
     const hasInput = !!opts.input;
     inputWrap.style.display = hasInput ? 'block' : 'none';
     errEl.textContent = '';
@@ -990,7 +995,7 @@ function showChoice(message, title, choices){
     const handlers = [];
     choices.forEach(choice=>{
       const btn = document.createElement('button');
-      btn.className = (choice.cls || 'btn-ghost')+' rounded-sm text-xs font-semibold uppercase tracking-wider';
+      btn.className = (choice.cls || 'btn-ghost')+' rounded-xl text-xs font-semibold';
       btn.textContent = choice.label;
       const onClick = ()=> cleanup(choice.value);
       btn.addEventListener('click', onClick);
@@ -1090,12 +1095,12 @@ function buildCatchUpAmountsGrid(entry){
   OFFERINGS.forEach(o=>{
     const hasVal = fieldHasValue(entry, o.key);
     const div = document.createElement('div');
-    const lblOpen = '<label class="block text-[0.6875rem] font-medium text-ink-700 dark:text-ink-300 mb-2 uppercase tracking-wider">'+esc(o.label);
+    const lblOpen = '<label class="block text-xs font-medium text-ink-700 dark:text-ink-300 mb-2">'+esc(o.label);
     if(hasVal){
       div.innerHTML = lblOpen+' <span class="field-tag">already filled</span></label>'+
-        '<input type="text" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono opacity-50" id="cu_'+o.key+'" value="'+esc(formatWithCommas(String(Math.round(Number(entry[o.key])))))+'" disabled>';
+        '<input type="text" class="amt input-field w-full px-4 py-2.5 rounded-xl text-sm text-right mono opacity-50" id="cu_'+o.key+'" value="'+esc(formatWithCommas(String(Math.round(Number(entry[o.key])))))+'" disabled>';
     } else {
-      div.innerHTML = lblOpen+'</label><input type="text" inputmode="numeric" class="amt input-field w-full px-4 py-2.5 rounded-sm text-sm text-right mono dark:text-paper" id="cu_'+o.key+'" placeholder="0">';
+      div.innerHTML = lblOpen+'</label><input type="text" inputmode="numeric" class="amt input-field w-full px-4 py-2.5 rounded-xl text-sm text-right mono dark:text-paper" id="cu_'+o.key+'" placeholder="0">';
     }
     grid.appendChild(div);
   });
@@ -1253,7 +1258,7 @@ function renderProgressTab(){
     ).join('') : '<span class="note">No churches</span>';
     tr.innerHTML = '<td class="px-6 py-4 mono text-[0.75rem] font-bold text-ink-900 dark:text-paper">'+esc(r.d)+'</td>'
       + '<td class="px-6 py-3">'+churchHtml+'</td>'
-      + '<td class="px-6 py-4"><div class="flex items-center gap-3"><span class="mono text-[0.6875rem] font-semibold text-ink-700 dark:text-ink-300 whitespace-nowrap">'+r.reported+' / '+r.total+'</span><div class="flex-1 h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden"><div class="h-full bg-gold-500 rounded-full transition-all duration-700" style="width:'+r.pct+'%"></div></div><span class="mono text-[0.6875rem] text-ink-700 dark:text-ink-300 w-10 text-right">'+r.pct+'%</span></div></td>';
+      + '<td class="px-6 py-4"><div class="flex items-center gap-3"><span class="mono text-xs font-semibold text-ink-700 dark:text-ink-300 whitespace-nowrap">'+r.reported+' / '+r.total+'</span><div class="flex-1 h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden"><div class="h-full bg-gold-500 rounded-full transition-all duration-700" style="width:'+r.pct+'%"></div></div><span class="mono text-xs text-ink-700 dark:text-ink-300 w-10 text-right">'+r.pct+'%</span></div></td>';
     body.appendChild(tr);
   });
 }
@@ -1266,6 +1271,8 @@ function renderProgress(){
   const cp = computeProgress(names, year);
   const ht = document.getElementById('heroTitle'); if(ht) ht.textContent = year+' Reporting Period';
   const hs = document.getElementById('heroStats'); if(hs && currentUser) hs.textContent = cp.totalEntered+' of '+cp.totalSlots+' monthly reports entered for '+year+' ('+cp.pct+'%) across '+names.length+' district'+(names.length===1?'':'s')+'. '+mp.reported+' of '+mp.total+' reports entered for '+month+' '+year+' ('+mp.pct+'%).';
+  const hp = document.getElementById('heroPct'); if(hp) hp.textContent = cp.pct+'%';
+  const hr = document.getElementById('heroRingVal'); if(hr) hr.setAttribute('stroke-dashoffset', (314.16*(1-Math.min(100,Math.max(0,cp.pct))/100)).toFixed(2));
   renderOverviewProgressBars(cp.rows);
 }
 function renderOverviewProgressBars(rows){
@@ -1287,10 +1294,10 @@ function openDistrictModal(title, sub, preselected, takenBy){
   const pre = new Set(preselected||[]);
   DISTRICT_NAMES.forEach(d=>{
     const label = document.createElement('label');
-    label.className = 'flex items-start gap-2.5 px-3 py-2.5 border border-ink-200 dark:border-ink-700 rounded-sm text-sm font-medium cursor-pointer hover:border-ink-900 dark:hover:border-gold-500 transition-colors dark:text-ink-200';
+    label.className = 'flex items-start gap-2.5 px-3 py-2.5 border border-ink-200 dark:border-ink-700 rounded-xl text-sm font-medium cursor-pointer hover:border-ink-900 dark:hover:border-gold-500 transition-colors dark:text-ink-200';
     const others = (takenBy && takenBy[d]) || [];
     const taken = others.length
-      ? '<span class="block text-[0.625rem] font-normal text-gold-600 dark:text-gold-400 leading-snug mt-0.5" title="'+esc(others.join(', '))+'">Already assigned · '+esc(others.length>2 ? others.slice(0,2).join(', ')+' +'+(others.length-2) : others.join(', '))+'</span>'
+      ? '<span class="block text-xs font-normal text-gold-600 dark:text-gold-400 leading-snug mt-0.5" title="'+esc(others.join(', '))+'">Already assigned · '+esc(others.length>2 ? others.slice(0,2).join(', ')+' +'+(others.length-2) : others.join(', '))+'</span>'
       : '';
     label.innerHTML = '<input type="checkbox" class="w-4 h-4 mt-0.5 accent-[#c98a2f]" value="'+esc(d)+'" '+(pre.has(d)?'checked':'')+'><span class="min-w-0"><span class="block">'+esc(d)+'</span>'+taken+'</span>';
     box.appendChild(label);
@@ -1554,7 +1561,7 @@ function renderAudit(){
   const act = document.getElementById('overviewActivity');
   if(act){
     const recent = scopedAudit.slice().reverse().slice(0,6);
-    act.innerHTML = recent.length ? recent.map(a=>'<div class="flex items-start gap-3 px-6 py-4"><span class="w-8 h-8 rounded-sm bg-ink-900 dark:bg-ink-800 flex items-center justify-center flex-shrink-0"><i data-lucide="pen-line" class="w-3.5 h-3.5 text-gold-400"></i></span><div class="min-w-0"><p class="text-xs font-medium dark:text-paper truncate">'+esc(a.name||'')+' &middot; '+esc((a.month||'')+' '+(a.year||''))+'</p><p class="text-[0.625rem] text-ink-500 truncate">'+esc((a.district||'')+' / '+(a.church||''))+'</p><p class="text-[0.625rem] text-ink-400 mt-0.5">'+fmtDate(a.ts)+'</p></div></div>').join('')
+    act.innerHTML = recent.length ? recent.map(a=>'<div class="flex items-start gap-3 px-6 py-4"><span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="pen-line" class="w-3.5 h-3.5 text-gold-400"></i></span><div class="min-w-0"><p class="text-xs font-medium dark:text-paper truncate">'+esc(a.name||'')+' &middot; '+esc((a.month||'')+' '+(a.year||''))+'</p><p class="text-xs text-ink-500 truncate">'+esc((a.district||'')+' / '+(a.church||''))+'</p><p class="text-xs text-ink-400 mt-0.5">'+fmtDate(a.ts)+'</p></div></div>').join('')
       : '<p class="note p-6">No recorded activity yet.</p>';
   }
   refreshIcons();
@@ -1632,8 +1639,8 @@ async function loadOverview(){
   }
   const el = document.getElementById('overviewKpis'); el.innerHTML='';
   kpis.forEach(([label,n])=>{
-    const d = document.createElement('div'); d.className='panel rounded-sm p-5 card-lift';
-    d.innerHTML = '<div class="flex items-start justify-between mb-4"><p class="text-[0.625rem] font-semibold uppercase tracking-wider text-ink-500">'+esc(label)+'</p><span class="w-8 h-8 rounded-sm bg-ink-900 dark:bg-ink-800 flex items-center justify-center flex-shrink-0"><i data-lucide="'+(KPI_ICONS[label]||'circle')+'" class="w-4 h-4 text-gold-400"></i></span></div><p class="stat-num text-3xl font-semibold text-ink-900 dark:text-paper">'+n+'</p>';
+    const d = document.createElement('div'); d.className='panel rounded-xl p-5 card-lift';
+    d.innerHTML = '<div class="flex items-start justify-between mb-4"><p class="text-xs font-semibold text-ink-500">'+esc(label)+'</p><span class="m3-icon-chip flex items-center justify-center flex-shrink-0"><i data-lucide="'+(KPI_ICONS[label]||'circle')+'" class="w-4 h-4 text-gold-400"></i></span></div><p class="stat-num text-3xl font-semibold text-ink-900 dark:text-paper">'+n+'</p>';
     el.appendChild(d);
   });
   if(!isAuditUser) renderDistrictChurchList();
@@ -1657,10 +1664,10 @@ function dcMenuHtml(idPrefix, opts){
 function renderDistrictChurchList(){
   const container = document.getElementById('dcList'); container.innerHTML='';
   DISTRICT_NAMES.forEach((d,di)=>{
-    const box = document.createElement('div'); box.className='dc-district border border-ink-200 dark:border-ink-800 rounded-sm mb-3 last:mb-0';
+    const box = document.createElement('div'); box.className='dc-district border border-ink-200 dark:border-ink-800 rounded-xl mb-3 last:mb-0';
     const churches = DISTRICTS[d]||[];
     const districtMenuId = 'dcmenu-d-'+di;
-    box.innerHTML = '<div class="dc-district-head rounded-t-sm flex items-center justify-between px-4 py-3 bg-ink-50 dark:bg-ink-900/50 border-b border-ink-200 dark:border-ink-800"><strong class="text-sm font-semibold dark:text-paper">'+esc(d)+' <span class="note font-normal">· '+churches.length+' churches</span></strong>'
+    box.innerHTML = '<div class="dc-district-head rounded-t-xl flex items-center justify-between px-4 py-3 bg-ink-50 dark:bg-ink-900/50 border-b border-ink-200 dark:border-ink-800"><strong class="text-sm font-semibold dark:text-paper">'+esc(d)+' <span class="note font-normal">· '+churches.length+' churches</span></strong>'
       + '<span class="flex items-center gap-1.5">'
       + '<button class="btn-secondary btn-sm dc-add-church" data-d="'+esc(d)+'">+ Church</button>'
       + dcMenuHtml(districtMenuId, [{label:'Rename', action:'rename-district'},{label:'Remove', action:'remove-district'}])
@@ -1778,7 +1785,7 @@ function renderOfferingsSummary(){
   const list = document.getElementById('offeringsList'); if(!list) return;
   list.innerHTML='';
   OFFERINGS.forEach((o,oi)=>{
-    const row = document.createElement('div'); row.className='offerings-row flex items-center justify-between gap-2 px-4 py-2.5 border border-ink-200 dark:border-ink-800 rounded-sm';
+    const row = document.createElement('div'); row.className='offerings-row flex items-center justify-between gap-2 px-4 py-2.5 border border-ink-200 dark:border-ink-800 rounded-xl';
     row.innerHTML = '<div class="name text-sm text-ink-700 dark:text-ink-300 truncate">'+esc(o.label)+'</div>'
       + dcMenuHtml('offmenu-'+oi, [{label:'Rename', action:'rename-offering'},{label:'Remove', action:'remove-offering'}]);
     row.querySelector('.dc-menu-wrap').dataset.key = o.key;
@@ -1856,7 +1863,7 @@ function loadProfileTab(){
   const chips = document.getElementById('profileDistrictChips'); chips.innerHTML='';
   const names = myScope === 'all' ? ['All districts'] : myScope;
   if(!names.length){ chips.innerHTML = '<span class="note">No districts assigned yet.</span>'; }
-  else names.forEach(d=>{ const c=document.createElement('span'); c.className='district-chip selected rounded-sm px-3 py-1.5 text-xs font-medium border'; c.textContent=d; chips.appendChild(c); });
+  else names.forEach(d=>{ const c=document.createElement('span'); c.className='district-chip selected rounded-xl px-3 py-1.5 text-xs font-medium border'; c.textContent=d; chips.appendChild(c); });
   renderProgressInto('myProgressBody','myProgressFill','myProgressLabel', scopedDistrictNames());
   const isSuperAdmin = currentUser.role === 'super_admin';
   document.getElementById('saEmailCard').style.display = isSuperAdmin ? 'block' : 'none';

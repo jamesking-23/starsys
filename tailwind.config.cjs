@@ -1,4 +1,23 @@
 /** @type {import('tailwindcss').Config} */
+// Material 3 "Workbench" theme. Every colour is a CSS variable holding an RGB triplet (defined in
+// src/styles.css for light and .dark), so opacity modifiers such as bg-m3-primary/10 keep working.
+// The legacy palette names (ink, gold, paper, cream) are mapped onto Material 3 roles there too.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+const scale = (prefix, steps) => Object.fromEntries(steps.map((s) => [s, v(`${prefix}-${s}`)]));
+const roles = [
+  'primary', 'on-primary', 'primary-container', 'on-primary-container',
+  'secondary', 'on-secondary', 'secondary-container', 'on-secondary-container',
+  'tertiary', 'on-tertiary', 'tertiary-container', 'on-tertiary-container',
+  'error', 'on-error', 'error-container', 'on-error-container',
+  'surface', 'on-surface', 'on-surface-variant', 'surface-dim', 'surface-bright',
+  'surface-container-lowest', 'surface-container-low', 'surface-container',
+  'surface-container-high', 'surface-container-highest',
+  'outline', 'outline-variant', 'inverse-surface', 'inverse-on-surface', 'inverse-primary',
+  'success', 'success-container', 'on-success-container',
+  'warning', 'warning-container', 'on-warning-container',
+  'canvas', 'card', 'drawer',
+];
+
 module.exports = {
   // Tailwind scans these files for class names (including ones written inside JS strings).
   content: ['./index.html', './src/**/*.{js,css}'],
@@ -6,22 +25,15 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"Google Sans Flex Variable"', '"Google Sans Flex"', 'system-ui', 'sans-serif'],
+        mono: ['"Google Sans Flex Variable"', '"Google Sans Flex"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        ink: {
-          50: '#f6f6f4', 100: '#e7e5e0', 200: '#d1cdc4', 300: '#b5ae9f',
-          400: '#968d7a', 500: '#7d7363', 600: '#6a6053', 700: '#585045',
-          800: '#4a443c', 900: '#2a2621', 950: '#141210',
-        },
-        gold: {
-          50: '#fbf7ef', 100: '#f5ead3', 200: '#ecd4a4', 300: '#dfb76d',
-          400: '#d4a04a', 500: '#c98a2f', 600: '#a86a25', 700: '#8a4f22',
-          800: '#724022', 900: '#5f3620', 950: '#361b0e',
-        },
-        paper: '#faf8f3',
-        cream: '#f3efe6',
+        ink: scale('ink', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+        gold: scale('gold', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+        paper: v('paper'),
+        cream: v('cream'),
+        m3: Object.fromEntries(roles.map((r) => [r, v(`m3-${r}`)])),
       },
     },
   },

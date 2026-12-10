@@ -4,8 +4,9 @@ A web platform for collecting, reviewing and exporting monthly financial reports
 other offerings) per church and district, with role-based access, a full audit trail and
 Excel export.
 
-- **Frontend:** a Vite-built web app (`index.html` + `src/`), styled with Tailwind CSS (PostCSS),
-  icons from the `lucide` package, `exceljs` for exports and `supabase-js` v2. Fonts are bundled,
+- **Frontend:** a Vite-built web app (`index.html` + `src/`), styled with Tailwind CSS (PostCSS)
+  in a Material 3 theme ("Workbench": violet seed `#6750a4`, Google Sans Flex, Material Symbols
+  Rounded icons), `exceljs` for exports and `supabase-js` v2. Fonts and icons are bundled,
   so nothing is loaded from a CDN.
 - **Desktop:** the same app packaged with Electron as a standalone Windows `.exe`.
 - **Backend:** [Supabase](https://supabase.com) — Postgres, Auth, Row Level Security and Realtime.
@@ -30,7 +31,7 @@ Excel export.
 index.html                         App markup (entry point for Vite)
 src/main.js                        Application logic (Supabase, rendering, exports)
 src/ui.js                          Sidebar, theme toggle, text-size slider, logo
-src/icons.js                       The Lucide icons bundled with the app
+src/icons.js                       Icon names -> Material Symbols (bundled font)
 src/styles.css                     Custom CSS + Tailwind layers
 tailwind.config.cjs, postcss.config.cjs, vite.config.js
 electron/main.cjs                  Electron window (desktop app)
@@ -72,7 +73,7 @@ stops users changing their own `role`, `status` or `last_login`.
 The bell in the top bar opens a panel that is built entirely from data the signed-in person can already see
 (no extra database tables), in `src/notifications.js`:
 
-- **To do** (gold bar): people waiting for approval (admins), churches still to report last month with a
+- **To do** (accent bar): people waiting for approval (admins), churches still to report last month with a
   *Fill now* button that opens Data Entry on the first missing church and month, and an unverified email.
 - **Updates**: people saving reports (several saves by one person within 45 minutes become one line), a
   *month is fully reported* milestone, a monthly total with the change versus the month before (shown only when
@@ -147,8 +148,14 @@ npm run electron     # build, then open in the desktop shell
 npm run dist:win     # build the Windows .exe into release/ (run on Windows)
 ```
 
-Adding an icon: import it in `src/icons.js`, add it to the `icons` object, then use its
-kebab-case name in `<i data-lucide="...">`.
+Adding an icon: add a kebab-case name and its Material Symbols name to `MAP` in `src/icons.js`,
+then use the kebab-case name in `<i data-lucide="...">` (the attribute name is kept from the
+earlier icon set so existing markup keeps working).
+
+Theme: colours are Material 3 roles defined as CSS variables (RGB triplets) at the top of
+`src/styles.css`, for light and `.dark`. Tailwind exposes them as `m3-*` colours (e.g.
+`bg-m3-primary`, `text-m3-on-surface-variant`); the older `ink-*`, `gold-*`, `paper` and `cream`
+names are mapped onto the same roles so existing markup follows the theme.
 
 ## Windows desktop app (installer)
 

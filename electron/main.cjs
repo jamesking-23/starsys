@@ -17,7 +17,7 @@ function createWindow() {
     minWidth: 360,
     minHeight: 600,
     title: 'Starsys',
-    backgroundColor: '#141210',
+    backgroundColor: '#f2ecf4',
     icon: path.join(__dirname, '..', 'build', 'icon.png'),
     autoHideMenuBar: true,
     show: false,
