@@ -453,10 +453,7 @@
         .pp-table tfoot tr.tot td { font-weight: 700; background: #efede6; border-top: .35mm solid #141210; border-bottom: .35mm solid #141210; }
         .pp-measure { position: fixed; left: -99999px; top: 0; visibility: hidden; pointer-events: none; }
         .pp-page { position: relative; flex-shrink: 0; box-sizing: border-box; width: var(--pw, 210mm); height: var(--ph, 297mm); padding: var(--m, 14mm); display: flex; flex-direction: column; overflow: hidden; background: #fff; color: #141210; font-family: 'Google Sans Flex Variable', 'Google Sans Flex', system-ui, sans-serif; box-shadow: 0 8px 28px rgba(0,0,0,.5); }
-        .pp-head { flex: 0 0 10mm; box-sizing: border-box; display: flex; align-items: flex-start; justify-content: space-between; border-bottom: .35mm solid #141210; padding-top: 1mm; }
-        .pp-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 7.5pt; color: #6a6053; }
-        .pp-brand b { font-size: 8.5pt; letter-spacing: .16em; color: #141210; }
-        .pp-brand span { padding-left: 6px; border-left: .2mm solid #b5ae9f; }
+        .pp-head { flex: 0 0 10mm; box-sizing: border-box; display: flex; align-items: flex-start; justify-content: flex-end; border-bottom: .35mm solid #141210; padding-top: 1mm; }
         .pp-headr { font-size: 8pt; font-weight: 600; letter-spacing: .04em; color: #3a352f; padding-top: 1mm; }
         .pp-body { flex: 1 1 auto; min-height: 0; overflow: hidden; padding-top: 3mm; box-sizing: border-box; }
         .pp-page.no-hf .pp-body { padding-top: 0; }

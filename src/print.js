@@ -274,14 +274,13 @@ export function paginate(tables, plans, L, opts, bodyPx, measureHost) {
 }
 
 /* ============================== 5. assembling pages ============================== */
-const LOGO = '<svg viewBox="18 18 84 84" width="20" height="20" aria-hidden="true"><circle cx="60" cy="60" r="34" fill="none" stroke="#1d1c18" stroke-width="3"/><circle cx="60" cy="60" r="25" fill="none" stroke="#1d1c18" stroke-opacity=".5" stroke-width="2"/><g fill="#b9822a" transform="translate(60 60) scale(1.35) translate(-60 -60)"><path id="ppP" d="M60 60 C57.2 54.5 57.2 49 60 42 C62.8 49 62.8 54.5 60 60 Z"/><path d="M60 60 C57.2 54.5 57.2 49 60 42 C62.8 49 62.8 54.5 60 60 Z" transform="rotate(90 60 60)"/><path d="M60 60 C57.2 54.5 57.2 49 60 42 C62.8 49 62.8 54.5 60 60 Z" transform="rotate(180 60 60)"/><path d="M60 60 C57.2 54.5 57.2 49 60 42 C62.8 49 62.8 54.5 60 60 Z" transform="rotate(270 60 60)"/></g></svg>';
 
 export function renderPages(pages, plans, L, opts, info) {
   const total = pages.length;
   return pages.map((p, i) => {
     const group = p.frags[0].t.group || info.title;
     const head = opts.headerFooter
-      ? '<header class="pp-head"><span class="pp-brand">' + LOGO + '<b>STARSYS</b><span>Financial Reporting</span></span><span class="pp-headr">' + esc(group) + ' \u00B7 ' + esc(info.year) + '</span></header>' : '';
+      ? '<header class="pp-head"><span class="pp-headr">' + esc(group) + ' \u00B7 ' + esc(info.year) + '</span></header>' : '';
     const foot = opts.headerFooter
       ? '<footer class="pp-foot"><span>Generated ' + esc(info.generated) + (info.user ? ' by ' + esc(info.user) : '') + '</span><span>' + esc(info.basisLabel) + ' basis</span><span class="pp-pg">Page ' + (i + 1) + ' of ' + total + '</span></footer>' : '';
     return '<section class="pp-page' + (opts.headerFooter ? '' : ' no-hf') + '" data-n="' + (i + 1) + '" aria-label="Page ' + (i + 1) + ' of ' + total + '">' + head
